@@ -351,6 +351,7 @@ Hermes Agent 是由 Nous Research 维护的开源 agent。Awesome Hermes Agent �
 - **[experimental]** [Webly](https://github.com/Webly-AI/webly-plugin/tree/main/hermes) by [Webly-AI](https://github.com/Webly-AI) - Agent Plugins 包，含一个技能和托管的 Webly MCP server，用于把网站发布或文件分享到可访问的 URL。发布内容是公开的，请限制 agent 可发布的内容。
 - **[experimental]** [hermes-plugin-call-me](https://github.com/radres/hermes-plugin-call-me) by [radres](https://github.com/radres) - 面向 /call-me iPhone 应用的网关平台插件：在应用里给你的 Hermes agent 发消息，agent 获得 `callme_call` 工具，可拨打你的电话、朗读消息并把你的口头回答以转录形式返回。
 - **[experimental]** [hermes-wechat-image-wait](https://github.com/Master6688-design/hermes-wechat-image-wait) by [Master6688-design](https://github.com/Master6688-design) - 让通过微信适配器发来的图片等待用户的后续文字到达（最多 60 秒），然后把两者作为一轮交给 agent。不修改 Hermes 源码；适配器发生变化时它什么也不做。
+- **[experimental]** [Hermes Composer Predictions](https://github.com/xuhuawork/hermes-composer-predictions) by [xuhuawork](https://github.com/xuhuawork) - Hermes Desktop 的输入预测插件，为下一步提问提供 4 个意图提示芯片，点击后只会生成可编辑草稿，绝不自动发送，并带 5 秒覆盖锁以避免打断 vibe-coding 心流。需通过 Hermes 官方插件目录安装并在桌面端启用，适合希望加快跟进提示撰写的用户。
 
 <a id="skill-registries--discovery"></a>
 ### 技能注册表与发现
