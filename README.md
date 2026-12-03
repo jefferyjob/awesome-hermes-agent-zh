@@ -9,9 +9,9 @@
   ·
   <a href="https://github.com/NousResearch/hermes-agent">Hermes Agent</a>
   ·
-  <a href="https://github.com/0xNyk/awesome-hermes-agent/blob/main/assets/BRAND.md">品牌资源</a>
+  <a href="assets/BRAND.md">品牌资源</a>
   ·
-  <a href="https://github.com/0xNyk/awesome-hermes-agent/blob/main/SPONSORS.md">赞助</a>
+  <a href="SPONSORS.md">赞助</a>
 </p>
 
 # Awesome Hermes Agent
@@ -47,11 +47,11 @@ Hermes Agent 是由 Nous Research 维护的开源 agent。Awesome Hermes Agent �
 <table align="center">
   <tr>
     <td align="center" width="800">
-      <a href="https://github.com/0xNyk/awesome-hermes-agent/blob/main/SPONSORS.md">
+      <a href="SPONSORS.md">
         <img src="https://img.shields.io/badge/Your_logo_here-Featured_listing_from_$199-blue?style=for-the-badge" alt="Featured sponsor slot available" />
       </a>
       <br>
-      <sub><strong>Featured 赞助位</strong> · <a href="https://github.com/0xNyk/awesome-hermes-agent/blob/main/SPONSORS.md">了解更多</a> · <a href="https://buy.stripe.com/bJe14o8AT1xL9cZ8on1wY08">立即参与（$199）</a></sub>
+      <sub><strong>Featured 赞助位</strong> · <a href="SPONSORS.md">了解更多</a> · <a href="https://buy.stripe.com/bJe14o8AT1xL9cZ8on1wY08">立即参与（$199）</a></sub>
     </td>
   </tr>
 </table>
@@ -226,6 +226,8 @@ Hermes Agent 是由 Nous Research 维护的开源 agent。Awesome Hermes Agent �
 - **[experimental]** [feedback-loop](https://github.com/luchasarie/feedback-loop) by [luchasarie](https://github.com/luchasarie) - `/feedback` 技能：把针对 agent 行为的抱怨转成经证据核查、需审批的改进计划，把经验分流到技能、画像指引、记忆或文档，而不是悄悄改动。
 - **[experimental]** [deed.page](https://github.com/f-o-x11/deed-page-skill) by [f-o-x11](https://github.com/f-o-x11) - 技能加托管 MCP server，让 agent 无需账号即可把 HTML 或文件发布到永久的公开 `*.deed.page` URL。发布内容都是公开的，请限制 agent 可发布的内容。
 - **[experimental]** [Taplio LinkedIn Skills](https://github.com/TaplioOfficial/taplio-linkedin-claude-skills) by [TaplioOfficial](https://github.com/TaplioOfficial) - 26 个面向 LinkedIn 工作的 SKILL.md 技能（帖子、钩子、轮播、内容日历、分析复盘、评论、DM 开场白），运行在 Taplio 远程 MCP server 上并针对账号自身的数据。需要 Taplio 账号。
+- **[beta]** [lite-computer-agent-kit](https://github.com/DustMinerX/lite-computer-agent-kit) by [DustMinerX](https://github.com/DustMinerX) - 技能加 MCP 连接，让 Hermes 能把 HTML 页面写入 lite.computer 的 Showspace。需要付费的 lite.computer Mac 应用（14 天试用，之后 $49）。
+- **[experimental]** [AgentCV skill](https://github.com/intronode/agentcv-skills) by [intronode](https://github.com/intronode) - 从 Claude Code agent 的 frontmatter（而非提示词正文）生成一份本地 TEAM.md（Mermaid 组织架构图）。可选公开的 AgentCV 链接。MIT-0。
 
 <a id="agentskillsio-ecosystem"></a>
 ### agentskills.io 生态
@@ -267,6 +269,7 @@ Hermes Agent 是由 Nous Research 维护的开源 agent。Awesome Hermes Agent �
 - **[experimental]** [Glasser plugins](https://github.com/glasser-ai/plugins) by [glasser-ai](https://github.com/glasser-ai) - SKILL.md 加 MCP server 配置，用于按次付费访问第三方数据端点（人物与公司富化、SEO/SERP、抓取、地点、新闻、学术和社交数据）。agent 在运行前能看到每个端点的 schema 和价格；调用通过 Glasser 计费。
 - **[experimental]** [Hyperconsciousness](https://github.com/louis030195/hyperconsciousness) by [louis030195](https://github.com/louis030195) - 开发者 alpha 阶段的 Rust 知识存储，带加密的仅追加记录、CLI 与 MCP 访问，以及限定范围、会过期的授权。包含一个知识发现技能，其安装器支持 `~/.hermes/skills`；CLI 需从源码构建。
 - **[beta]** [Email Marketing Bible](https://github.com/CosmoBlk/email-marketing-bible) by [CosmoBlk](https://github.com/CosmoBlk) - 无依赖的 SKILL.md，用于邮件营销：搭建欢迎、弃购和唤回流程，做分层、文案与设计方向、送达率诊断，并附合规与基准参考。作者共同创办了一家该技能可驱动的 ESP；技能本身保持 ESP 中立。
+- **[beta]** [Bowmark](https://github.com/bowmark-ai/skill) by [bowmark-ai](https://github.com/bowmark-ai) - agentskills.io 技能，通过 Bowmark 的托管 MCP 对实时网站运行类型化函数。付费 API（账号初始附 $10 额度）。
 
 <a id="plugins"></a>
 ### 插件
@@ -351,7 +354,10 @@ Hermes Agent 是由 Nous Research 维护的开源 agent。Awesome Hermes Agent �
 - **[experimental]** [Webly](https://github.com/Webly-AI/webly-plugin/tree/main/hermes) by [Webly-AI](https://github.com/Webly-AI) - Agent Plugins 包，含一个技能和托管的 Webly MCP server，用于把网站发布或文件分享到可访问的 URL。发布内容是公开的，请限制 agent 可发布的内容。
 - **[experimental]** [hermes-plugin-call-me](https://github.com/radres/hermes-plugin-call-me) by [radres](https://github.com/radres) - 面向 /call-me iPhone 应用的网关平台插件：在应用里给你的 Hermes agent 发消息，agent 获得 `callme_call` 工具，可拨打你的电话、朗读消息并把你的口头回答以转录形式返回。
 - **[experimental]** [hermes-wechat-image-wait](https://github.com/Master6688-design/hermes-wechat-image-wait) by [Master6688-design](https://github.com/Master6688-design) - 让通过微信适配器发来的图片等待用户的后续文字到达（最多 60 秒），然后把两者作为一轮交给 agent。不修改 Hermes 源码；适配器发生变化时它什么也不做。
-- **[experimental]** [Hermes Composer Predictions](https://github.com/xuhuawork/hermes-composer-predictions) by [xuhuawork](https://github.com/xuhuawork) - Hermes Desktop 的输入预测插件，为下一步提问提供 4 个意图提示芯片，点击后只会生成可编辑草稿，绝不自动发送，并带 5 秒覆盖锁以避免打断 vibe-coding 心流。需通过 Hermes 官方插件目录安装并在桌面端启用，适合希望加快跟进提示撰写的用户。
+- **[beta]** [hermes-composer-predictions](https://github.com/xuhuawork/hermes-composer-predictions) by [xuhuawork](https://github.com/xuhuawork) - 面向 Hermes Desktop 的上下文感知下一步提示芯片。点击或使用键盘快捷键可插入可编辑草稿；绝不自动发送。
+- **[beta]** [Sonjari](https://github.com/sonjari/sonjari/tree/main/hermes) by [sonjari](https://github.com/sonjari) - Windows 上的 Hermes 插件，通过 MCP（`trust: untrusted`）把浏览器与文档工作委派给单独安装的本地 Sonjari 应用。核心为 Apache-2.0；部分媒体包使用单独许可证。
+- **[beta]** [hermes-super-agent](https://github.com/JerryLiu369/hermes-super-agent) by [JerryLiu369](https://github.com/JerryLiu369) - 面向消息网关场景 Hermes 的治理插件：轮次预算、带简报的后台子 agent、循环守卫和本地 SQLite 任务账本。不额外调用 LLM。
+- **[beta]** [agent-web-search](https://github.com/JerryLiu369/agent-web-search) by [JerryLiu369](https://github.com/JerryLiu369) - 多提供商 `web_search` 插件、CLI 和 MCP server（16 个后端）。默认免密钥（DDGS/Exa/Parallel）；商业后端需要用户自己的 API key。与 hermes-web-search-plus 不同。
 
 <a id="skill-registries--discovery"></a>
 ### 技能注册表与发现
@@ -408,6 +414,7 @@ Hermes Agent 是由 Nous Research 维护的开源 agent。Awesome Hermes Agent �
 - **[experimental]** [birkin-mnemosyne](https://github.com/ashmoonori-afk/birkin-mnemosyne) by [ashmoonori-afk](https://github.com/ashmoonori-afk) - 本地 Markdown 记忆：笔记保持为纯文件，召回使用多语言 BM25（韩文、汉字和假名），带基于使用量的衰减和可选 MCP server，存储与搜索都无需模型。与 AxDSan/Mnemosyne 和 ElonAug7 的 Mnemosyne 条目无关；其 Hermes 目录固定版本尚未合并。
 - **[experimental]** [LLMSlim](https://github.com/Thanatos9404/llmslim) by [Thanatos9404](https://github.com/Thanatos9404) - 上下文引擎（`context.engine: llmslim`）：压缩较早的工具结果，并在提示词接近窗口上限时转向本地处理，不调用 LLM，并保持字节稳定的提示词前缀，使 provider 的提示词缓存继续生效。另附一个本地 MCP 记忆 server。
 - **[beta]** [Sno Station](https://github.com/sno-ai/sno-station) by [sno-ai](https://github.com/sno-ai) - 让 Hermes 与 Codex、Claude Code、Cursor 和 OpenClaw 共享同一个任务，某个 agent 触及用量上限时，另一个 agent 可带着完整上下文继续。Hermes 通过 `sno-mem-hermes` 记忆提供方接入，后端是这些 agent 共享的本地加密存储。
+- **[beta]** [hermes-plugin-holographic](https://github.com/itpartypattaya/hermes-plugin-holographic) by [itpartypattaya](https://github.com/itpartypattaya) - 本地 SQLite + HRR 记忆提供方（28 种语言），在 Hermes 核心之外以 `holographic` provider 的形式继续维护。可选嵌入默认关闭。是官方 NousResearch 插件的独立维护分叉。
 
 <br>
 
@@ -668,6 +675,8 @@ Hermes Agent 是由 Nous Research 维护的开源 agent。Awesome Hermes Agent �
 [![CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 
 本列表遵循 [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)（CC BY 4.0）许可证。你可以出于任何目的自由分享和改编这些内容，但需要给出适当的署名。
+
+Copyright (c) 2026 0xNyk。完整法律文本见 [LICENSE](LICENSE)。
 
 列表中收录的所有资源各自拥有独立的许可证条款。
 
