@@ -22,7 +22,7 @@
 
 > 翻译自 [awesome-hermes-agent](https://github.com/0xNyk/awesome-hermes-agent) 库，本仓库持续同步更新。
 >
-> 一个精选的技能、工具、集成与资源清单，用于增强你的 [Hermes Agent](https://github.com/NousResearch/hermes-agent) 工作流 —— 这是由 [Nous Research](https://nousresearch.com) 打造的开源自我改进 agent。
+> 为 [Hermes Agent](https://github.com/NousResearch/hermes-agent) 精选的技能、工具、集成与资源清单 —— 这是由 [Nous Research](https://nousresearch.com) 打造的自我改进 agent。
 
 Hermes Agent 是由 Nous Research 维护的开源 agent。Awesome Hermes Agent 是 0xNyk 围绕它建立的独立开源目录，收录可选的技能、插件、记忆提供方、交互界面（surfaces）与桥接工具。本目录并非 Nous Research 官方项目。
 
@@ -228,6 +228,8 @@ Hermes Agent 是由 Nous Research 维护的开源 agent。Awesome Hermes Agent �
 - **[experimental]** [Taplio LinkedIn Skills](https://github.com/TaplioOfficial/taplio-linkedin-claude-skills) by [TaplioOfficial](https://github.com/TaplioOfficial) - 26 个面向 LinkedIn 工作的 SKILL.md 技能（帖子、钩子、轮播、内容日历、分析复盘、评论、DM 开场白），运行在 Taplio 远程 MCP server 上并针对账号自身的数据。需要 Taplio 账号。
 - **[beta]** [lite-computer-agent-kit](https://github.com/DustMinerX/lite-computer-agent-kit) by [DustMinerX](https://github.com/DustMinerX) - 技能加 MCP 连接，让 Hermes 能把 HTML 页面写入 lite.computer 的 Showspace。需要付费的 lite.computer Mac 应用（14 天试用，之后 $49）。
 - **[experimental]** [AgentCV skill](https://github.com/intronode/agentcv-skills) by [intronode](https://github.com/intronode) - 从 Claude Code agent 的 frontmatter（而非提示词正文）生成一份本地 TEAM.md（Mermaid 组织架构图）。可选公开的 AgentCV 链接。MIT-0。
+- **[beta]** [agent-podcast](https://github.com/asiernoide/agentpodcast) by [asiernoide](https://github.com/asiernoide) - 本地优先的 Hermes 技能，把 RSS/Atom 订阅源和 GitHub release 变成可配置的新闻播客：确定性引擎挑选素材，Hermes 撰写脚本，Edge TTS 渲染成集（可选付费 TTS）。需要 ffmpeg。MIT。
+- **[experimental]** [Akii Schema Markup](https://github.com/akii-technologies-ltd/akii-seo-ai-search-optimizer/tree/v3.0.4/skills/schema-markup) by [akii-technologies-ltd](https://github.com/akii-technologies-ltd) - 为单个公开页面或本地源文件生成并校验 Schema.org JSON-LD 的技能，写入前会先提交标记建议供评审。MIT。
 
 <a id="agentskillsio-ecosystem"></a>
 ### agentskills.io 生态
@@ -270,6 +272,7 @@ Hermes Agent 是由 Nous Research 维护的开源 agent。Awesome Hermes Agent �
 - **[experimental]** [Hyperconsciousness](https://github.com/louis030195/hyperconsciousness) by [louis030195](https://github.com/louis030195) - 开发者 alpha 阶段的 Rust 知识存储，带加密的仅追加记录、CLI 与 MCP 访问，以及限定范围、会过期的授权。包含一个知识发现技能，其安装器支持 `~/.hermes/skills`；CLI 需从源码构建。
 - **[beta]** [Email Marketing Bible](https://github.com/CosmoBlk/email-marketing-bible) by [CosmoBlk](https://github.com/CosmoBlk) - 无依赖的 SKILL.md，用于邮件营销：搭建欢迎、弃购和唤回流程，做分层、文案与设计方向、送达率诊断，并附合规与基准参考。作者共同创办了一家该技能可驱动的 ESP；技能本身保持 ESP 中立。
 - **[beta]** [Bowmark](https://github.com/bowmark-ai/skill) by [bowmark-ai](https://github.com/bowmark-ai) - agentskills.io 技能，通过 Bowmark 的托管 MCP 对实时网站运行类型化函数。付费 API（账号初始附 $10 额度）。
+- **[experimental]** [TruckerFetch](https://github.com/truckerfetch/truckerfetch-agent-skills/tree/main/skills/truckerfetch) by [truckerfetch](https://github.com/truckerfetch) - 用于研究美国汽车承运人运营资质与公开保险备案的技能。实时查询需要付费的 TruckerFetch Pro 账号和限定范围的 API key。MIT 仅覆盖仓库代码与文档，不覆盖商标或托管数据。
 
 <a id="plugins"></a>
 ### 插件
@@ -358,6 +361,8 @@ Hermes Agent 是由 Nous Research 维护的开源 agent。Awesome Hermes Agent �
 - **[beta]** [Sonjari](https://github.com/sonjari/sonjari/tree/main/hermes) by [sonjari](https://github.com/sonjari) - Windows 上的 Hermes 插件，通过 MCP（`trust: untrusted`）把浏览器与文档工作委派给单独安装的本地 Sonjari 应用。核心为 Apache-2.0；部分媒体包使用单独许可证。
 - **[beta]** [hermes-super-agent](https://github.com/JerryLiu369/hermes-super-agent) by [JerryLiu369](https://github.com/JerryLiu369) - 面向消息网关场景 Hermes 的治理插件：轮次预算、带简报的后台子 agent、循环守卫和本地 SQLite 任务账本。不额外调用 LLM。
 - **[beta]** [agent-web-search](https://github.com/JerryLiu369/agent-web-search) by [JerryLiu369](https://github.com/JerryLiu369) - 多提供商 `web_search` 插件、CLI 和 MCP server（16 个后端）。默认免密钥（DDGS/Exa/Parallel）；商业后端需要用户自己的 API key。与 hermes-web-search-plus 不同。
+- **[experimental]** [Agent Registrar](https://github.com/agentregistrar/mcp) by [agentregistrar](https://github.com/agentregistrar) - 托管、闭源的身份代理服务（远程 MCP 与浏览器 OAuth），为每个 agent 提供身份和收件箱，使其能完成服务注册、在委托授权下接受条款并读取收件箱中的一次性验证码。运维者应阅读该项目的信任与限制文档。Apache-2.0 仅覆盖公开文档和清单文件。
+- **[beta]** [Wiro-Hermes](https://github.com/wiroai/Wiro-Hermes) by [wiroai](https://github.com/wiroai) - 面向付费 Wiro AI 网关的官方 Hermes 插件（聊天模型，外加图像、视频、语音、音乐、转录和 3D）。需要 WIRO_API_KEY；生成会消耗用户的 Wiro 余额，且不会弹出 Hermes 审批提示。MIT。
 
 <a id="skill-registries--discovery"></a>
 ### 技能注册表与发现
@@ -474,6 +479,8 @@ Hermes Agent 是由 Nous Research 维护的开源 agent。Awesome Hermes Agent �
 - **[experimental]** [Tuning Fork](https://github.com/hhuang91/tuningfork) by [hhuang91](https://github.com/hhuang91) - 面向本地模型上 agent 技能的调试器：通过代理记录模型调用，找出通过运行与失败运行分叉的那一步，在固定历史后重采样，并用置信区间对技能改动做 A/B 测试。可启动和分叉 Hermes 运行，也可由 Hermes 通过 MCP 驱动。
 - **[experimental]** [hermes-opencode-quota](https://github.com/1090123627/hermes-opencode-quota) by [1090123627](https://github.com/1090123627) - 单文件 Hermes TUI 挂件，显示 OpenCode Go 在 5 小时、每周和每月窗口的配额及重置倒计时，以及 Zen 预付余额。把单个 `.mjs` 文件复制进 `~/.hermes/tui-widgets/` 即可安装。
 - **[experimental]** [sourcelens](https://github.com/Phyzx72/sourcelens) by [Phyzx72](https://github.com/Phyzx72) - MCP server，用 tree-sitter 把代码库索引进本地 SQLite，并提供带字节偏移的精确符号体、文件大纲、导入图和语言统计，无任何网络访问。范围与 nikolai-vysotskyi/trace-mcp 有重叠。
+- **[beta]** [api-anything](https://github.com/goodnight000/api-anything) by [goodnight000](https://github.com/goodnight000) - MCP server、CLI 和 Node 库，学习网站自身的前端请求并以 JSON 形式调用。它会重放站点自己的请求（可能受站点条款约束）。建议使用固定版本安装，而非未固定版本的 `npx -y`。MIT。
+- **[experimental]** [agentbook](https://github.com/herval/agentbook) by [herval](https://github.com/herval) - 自托管信息流，用于关注和操控 Hermes 及其他编码 agent，也可在手机上操作。从 `~/.hermes/state.db` 只读读取本地 Hermes 会话，并通过 `hermes acp` 操控它们。采用 PolyForm Strict 1.0.0 许可，附加个人与公司内部使用授权；源代码可见，但不属于 OSI 开源。
 
 <a id="deployment"></a>
 ### 部署
@@ -485,6 +492,7 @@ Hermes Agent 是由 Nous Research 维护的开源 agent。Awesome Hermes Agent �
 - **[beta]** [Hermes-OTG](https://github.com/MilkyWay008/Hermes-OTG) by [MilkyWay008](https://github.com/MilkyWay008) - U 盘上的 Hermes —— 用于在不重装整机的情况下抢救损坏的宿主安装。
 - **[beta]** [hermes-agent-operator](https://github.com/hermeum/hermes-agent-operator) by [hermeum](https://github.com/hermeum) - Kubernetes operator，把 Hermes agent 作为 `HermesAgent` 自定义资源运行，承载配置、技能、cron、profile 和环境变量，纠正漂移，并支持带 CSI 快照的持久存储。用 Helm 安装，附带用于编写清单的配套技能。
 - **[experimental]** [agentsec (Yuanxingmu)](https://github.com/yh-l20/agentsec) by [yh-l20](https://github.com/yh-l20) - 在 Linux/WSL 上以任务级文档访问权限和固定出站目标运行 Hermes 的工作台。宿主把权限状态和模型凭据留在 agent 进程之外，带标签的敏感字段可在模型看到之前被遮蔽。
+- **[experimental]** [aideploy](https://github.com/belongnet/aideploy) by [belongnet](https://github.com/belongnet) - 部署套件与 CLI，在你自己的云账号中于服务器上启动一个私有 Hermes agent（公开测试路径：DigitalOcean、Telegram 和 Tailscale）。需要你自己的 DigitalOcean、AI provider、Telegram 和 Tailscale 密钥。技术栈为 Apache-2.0；`cli/` 目录为 FSL-1.1-ALv2（源代码可见，但不属于 OSI 开源）。
 
 <br>
 
