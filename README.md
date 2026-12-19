@@ -230,6 +230,7 @@ Hermes Agent 是由 Nous Research 维护的开源 agent。Awesome Hermes Agent �
 - **[experimental]** [AgentCV skill](https://github.com/intronode/agentcv-skills) by [intronode](https://github.com/intronode) - 从 Claude Code agent 的 frontmatter（而非提示词正文）生成一份本地 TEAM.md（Mermaid 组织架构图）。可选公开的 AgentCV 链接。MIT-0。
 - **[beta]** [agent-podcast](https://github.com/asiernoide/agentpodcast) by [asiernoide](https://github.com/asiernoide) - 本地优先的 Hermes 技能，把 RSS/Atom 订阅源和 GitHub release 变成可配置的新闻播客：确定性引擎挑选素材，Hermes 撰写脚本，Edge TTS 渲染成集（可选付费 TTS）。需要 ffmpeg。MIT。
 - **[experimental]** [Akii Schema Markup](https://github.com/akii-technologies-ltd/akii-seo-ai-search-optimizer/tree/v3.0.4/skills/schema-markup) by [akii-technologies-ltd](https://github.com/akii-technologies-ltd) - 为单个公开页面或本地源文件生成并校验 Schema.org JSON-LD 的技能，写入前会先提交标记建议供评审。MIT。
+- **[beta]** [VidNavigator skills](https://github.com/vidnavigator/skills) by [vidnavigator](https://github.com/vidnavigator) - 通过 VidNavigator 的托管 MCP server 观看和搜索在线视频的 agentskills.io 技能，无需本地下载器。
 
 <a id="agentskillsio-ecosystem"></a>
 ### agentskills.io 生态
@@ -273,6 +274,8 @@ Hermes Agent 是由 Nous Research 维护的开源 agent。Awesome Hermes Agent �
 - **[beta]** [Email Marketing Bible](https://github.com/CosmoBlk/email-marketing-bible) by [CosmoBlk](https://github.com/CosmoBlk) - 无依赖的 SKILL.md，用于邮件营销：搭建欢迎、弃购和唤回流程，做分层、文案与设计方向、送达率诊断，并附合规与基准参考。作者共同创办了一家该技能可驱动的 ESP；技能本身保持 ESP 中立。
 - **[beta]** [Bowmark](https://github.com/bowmark-ai/skill) by [bowmark-ai](https://github.com/bowmark-ai) - agentskills.io 技能，通过 Bowmark 的托管 MCP 对实时网站运行类型化函数。付费 API（账号初始附 $10 额度）。
 - **[experimental]** [TruckerFetch](https://github.com/truckerfetch/truckerfetch-agent-skills/tree/main/skills/truckerfetch) by [truckerfetch](https://github.com/truckerfetch) - 用于研究美国汽车承运人运营资质与公开保险备案的技能。实时查询需要付费的 TruckerFetch Pro 账号和限定范围的 API key。MIT 仅覆盖仓库代码与文档，不覆盖商标或托管数据。
+- **[experimental]** [Kunavo](https://github.com/cooldk/kunavo-claude-plugin/tree/main/skills/kunavo) by [cooldk](https://github.com/cooldk) - 面向 Kunavo 付费 AI API 网关的技能（目录、文本、图像、视频和音乐任务）。实际使用需要 Kunavo 账号和 API key，并消耗预付余额。MIT 仅覆盖仓库中的技能。
+- **[beta]** [Kling AI MCP & Skills](https://github.com/klingai-tech/claude-plugin) by [klingai-tech](https://github.com/klingai-tech) - 面向 Kling AI 图像与视频生成的官方 SKILL.md 包和 OAuth MCP server。发现类工具可免费调用；生成需在确认后消耗 Kling 积分。MIT 仅覆盖本仓库，不覆盖 Kling 服务本身。
 
 <a id="plugins"></a>
 ### 插件
@@ -334,7 +337,7 @@ Hermes Agent 是由 Nous Research 维护的开源 agent。Awesome Hermes Agent �
 - **[experimental]** [Bot HQ](https://github.com/RohanRJ389/hermes-bot-hq) by [RohanRJ389](https://github.com/RohanRJ389) - Hermes Desktop 插件，提供列出所有本地 bot profile 的侧边栏 fleet 页面，以及由各 bot 自行发布的每 bot 主页仪表盘。
 - **[experimental]** [hermes-plugin-clawprint](https://github.com/cairn-agent/hermes-plugin-clawprint) by [cairn-agent](https://github.com/cairn-agent) - 面向窄口径 Clawprint 发布流程的插件：本地无网络帖子预览、payload 哈希比对、回执检查，且只能通过人工触发、绑定哈希的命令完成发布。面向模型的工具无法发布。
 - **[experimental]** [hermes-plugin-netbox](https://github.com/andrewvieyra/hermes-plugin-netbox) by [andrewvieyra](https://github.com/andrewvieyra) - NetBox 变更管理：查询 DCIM/IPAM 对象，把字段级差异计算成可评审的计划，带每步前置条件和逆操作日志地应用，失败时自动回滚。
-- **[experimental]** [Vault View](https://github.com/ergocogn/hermes-desktop-plugin-vault-view) by [ergocogn](https://github.com/ergocogn) - Hermes Desktop 插件，提供面向 Obsidian 兼容 Markdown vault 的本地工作区：搜索、编辑、标签页、大纲、标签、反向链接和图视图。仅为 UI；agent 侧的笔记操作仍通过已配置的 Obsidian CLI 完成。
+- **[experimental]** [Vault View](https://github.com/ergocogn/hermes-desktop-plugin-vault-view) by [ergocogn](https://github.com/ergocogn) - 在 Hermes Desktop 中搜索和编辑本地 Markdown 笔记、跟随链接、预览本地 HTML 页面并创建 Canvas 思维导图。可选的 agent 工具能把所请求的笔记作为文件附件交付。
 - **[experimental]** [hermes-audio-visualizer](https://github.com/caesarjue/hermes-audio-visualizer) by [caesarjue](https://github.com/caesarjue) - 由 macOS 系统音频驱动的 Hermes Desktop 状态栏频谱和窗口边缘光效，仅在内存中分析。需要为 Hermes Desktop 打一个随附的主进程补丁以支持音频回环，因此安装前请先阅读 `patches/`。
 - **[experimental]** [hermes-tenuo](https://github.com/tenuo-ai/hermes-tenuo) by [tenuo-ai](https://github.com/tenuo-ai) - `pre_tool_call` 授权插件：按签名、会过期的授权令校验每次工具调用的参数；被拒的调用会退回给模型，处理函数不会执行。支持面向 `delegate_task` 子 agent 的衰减授权、按会话的网关授权令和本地 JSONL 审计日志。
 - **[experimental]** [deepseek-peak](https://github.com/antonbru/deepseek-peak) by [antonbru](https://github.com/antonbru) - Hermes Desktop 状态栏小挂件，显示当前适用 DeepSeek 高峰还是空闲时段定价，带下次切换倒计时、按本地时间列出时段的面板和一个命令面板状态命令。
@@ -363,6 +366,8 @@ Hermes Agent 是由 Nous Research 维护的开源 agent。Awesome Hermes Agent �
 - **[beta]** [agent-web-search](https://github.com/JerryLiu369/agent-web-search) by [JerryLiu369](https://github.com/JerryLiu369) - 多提供商 `web_search` 插件、CLI 和 MCP server（16 个后端）。默认免密钥（DDGS/Exa/Parallel）；商业后端需要用户自己的 API key。与 hermes-web-search-plus 不同。
 - **[experimental]** [Agent Registrar](https://github.com/agentregistrar/mcp) by [agentregistrar](https://github.com/agentregistrar) - 托管、闭源的身份代理服务（远程 MCP 与浏览器 OAuth），为每个 agent 提供身份和收件箱，使其能完成服务注册、在委托授权下接受条款并读取收件箱中的一次性验证码。运维者应阅读该项目的信任与限制文档。Apache-2.0 仅覆盖公开文档和清单文件。
 - **[beta]** [Wiro-Hermes](https://github.com/wiroai/Wiro-Hermes) by [wiroai](https://github.com/wiroai) - 面向付费 Wiro AI 网关的官方 Hermes 插件（聊天模型，外加图像、视频、语音、音乐、转录和 3D）。需要 WIRO_API_KEY；生成会消耗用户的 Wiro 余额，且不会弹出 Hermes 审批提示。MIT。
+- **[beta]** [theagentmail](https://github.com/uriva/agentmail) by [uriva](https://github.com/uriva) - 让 agent 拥有自己邮箱地址的 Hermes 插件。插件为 MIT 且可自托管；可选的托管邮箱是付费服务。
+- **[beta]** [Workouter](https://github.com/workouter-co/agent-plugins/tree/main/plugins/hermes) by [workouter-co](https://github.com/workouter-co) - 面向托管 Workouter MCP server 的插件，让 Hermes 可以制定锻炼与训练计划并发送到 Apple Watch。需要 Workouter 账号（OAuth）。
 
 <a id="skill-registries--discovery"></a>
 ### 技能注册表与发现
@@ -420,6 +425,8 @@ Hermes Agent 是由 Nous Research 维护的开源 agent。Awesome Hermes Agent �
 - **[experimental]** [LLMSlim](https://github.com/Thanatos9404/llmslim) by [Thanatos9404](https://github.com/Thanatos9404) - 上下文引擎（`context.engine: llmslim`）：压缩较早的工具结果，并在提示词接近窗口上限时转向本地处理，不调用 LLM，并保持字节稳定的提示词前缀，使 provider 的提示词缓存继续生效。另附一个本地 MCP 记忆 server。
 - **[beta]** [Sno Station](https://github.com/sno-ai/sno-station) by [sno-ai](https://github.com/sno-ai) - 让 Hermes 与 Codex、Claude Code、Cursor 和 OpenClaw 共享同一个任务，某个 agent 触及用量上限时，另一个 agent 可带着完整上下文继续。Hermes 通过 `sno-mem-hermes` 记忆提供方接入，后端是这些 agent 共享的本地加密存储。
 - **[beta]** [hermes-plugin-holographic](https://github.com/itpartypattaya/hermes-plugin-holographic) by [itpartypattaya](https://github.com/itpartypattaya) - 本地 SQLite + HRR 记忆提供方（28 种语言），在 Hermes 核心之外以 `holographic` provider 的形式继续维护。可选嵌入默认关闭。是官方 NousResearch 插件的独立维护分叉。
+- **[beta]** [Brain Local Memory](https://github.com/dakshbhatia/hermes-brain-local-memory) by [dakshbhatia](https://github.com/dakshbhatia) - 本地记忆插件，让 Hermes 能带引用地召回同一 profile 中较早的聊天，无需 Brain 账号或 API key。
+- **[experimental]** [ColdMemory](https://github.com/ColdStack-dev/coldstack) by [ColdStack-dev](https://github.com/ColdStack-dev) - 面向 Hermes 的本地 Apache-2.0 记忆提供方（pip 包 `coldmemory`），带决策账本和来自本地文件的磁盘校验引文。默认检索为词法检索；向量搜索为可选。
 
 <br>
 
@@ -481,6 +488,9 @@ Hermes Agent 是由 Nous Research 维护的开源 agent。Awesome Hermes Agent �
 - **[experimental]** [sourcelens](https://github.com/Phyzx72/sourcelens) by [Phyzx72](https://github.com/Phyzx72) - MCP server，用 tree-sitter 把代码库索引进本地 SQLite，并提供带字节偏移的精确符号体、文件大纲、导入图和语言统计，无任何网络访问。范围与 nikolai-vysotskyi/trace-mcp 有重叠。
 - **[beta]** [api-anything](https://github.com/goodnight000/api-anything) by [goodnight000](https://github.com/goodnight000) - MCP server、CLI 和 Node 库，学习网站自身的前端请求并以 JSON 形式调用。它会重放站点自己的请求（可能受站点条款约束）。建议使用固定版本安装，而非未固定版本的 `npx -y`。MIT。
 - **[experimental]** [agentbook](https://github.com/herval/agentbook) by [herval](https://github.com/herval) - 自托管信息流，用于关注和操控 Hermes 及其他编码 agent，也可在手机上操作。从 `~/.hermes/state.db` 只读读取本地 Hermes 会话，并通过 `hermes acp` 操控它们。采用 PolyForm Strict 1.0.0 许可，附加个人与公司内部使用授权；源代码可见，但不属于 OSI 开源。
+- **[beta]** [Spellwarden](https://github.com/spellwarden-ai/spellwarden) by [spellwarden-ai](https://github.com/spellwarden-ai) - 面向技能包、MCP 配置、钩子和指令文件的本地 Apache-2.0 扫描器。它只读取文件而不执行。没有 Hermes 专属集成。
+- **[experimental]** [MCP Config Guard](https://github.com/CraftCamp1/mcp-config-guard) by [CraftCamp1](https://github.com/CraftCamp1) - 面向 MCP server 配置和 agent 指令文件的 linter CLI、GitHub Action 和编辑器扩展，包含机密泄露与未固定版本安装的检查。
+- **[beta]** [Agent Primitives (ap)](https://github.com/xgbtxy/ap) by [xgbtxy](https://github.com/xgbtxy) - 零依赖的 Rust CLI 和 MCP server，用于跨多种语言的 Tree-sitter AST 读取与编辑。
 
 <a id="deployment"></a>
 ### 部署
@@ -534,6 +544,7 @@ Hermes Agent 是由 Nous Research 维护的开源 agent。Awesome Hermes Agent �
 - **[experimental]** [fitatu-api](https://github.com/Jezue/fitatu_library) by [Jezue](https://github.com/Jezue) - 面向 Fitatu 饮食日记应用的非官方 Python 客户端和 stdio MCP server：读取每日热量与宏量营养、按名称或条码记录餐食、带预览地编辑条目，并跟踪体重、饮水和锻炼。与 Fitatu 官方无关。
 - **[experimental]** [ibara](https://github.com/MayberryDT/ibara) by [MayberryDT](https://github.com/MayberryDT) - 外部 MCP server，用于在你自有的 Omarchy 机器上进行 computer use，让 Hermes 在一台备用电脑上拥有独立的桌面和浏览器，而你可以继续使用自己的电脑。
 - **[experimental]** [Notifai](https://github.com/Raidiant-io/notifai) by [Raidiant-io](https://github.com/Raidiant-io) - CLI 和插件，让 Hermes 在完成、失败或需要决策时发送带标签的手机通知，并把你的回复送回会话。CLI 和插件开源；投递与手机应用为付费服务。
+- **[beta]** [FlipsiBridge](https://github.com/TechFlipsi/FlipsiBridge) by [TechFlipsi](https://github.com/TechFlipsi) - 面向 Hermes 的自托管 Android 桥接，提供 58 个设备工具，包括短信、通话和麦克风访问，外加端到端加密聊天。能力很高：启用前请先审查权限。
 
 <br>
 
@@ -605,6 +616,8 @@ Hermes Agent 是由 Nous Research 维护的开源 agent。Awesome Hermes Agent �
 - **[experimental]** [Hermes Alpha](https://github.com/kaminocorp/hermes-alpha) by [Kamino](https://github.com/kaminocorp) - 由原生 Hermes 加一个 `SOUL.md` 构建的云端安全研究实验。Fly.io 上的 Overseer agent 为漏洞赏金工作创建一次性 Hunter agent，并将经验记录到 Elephantasm。项目自称是进行中的实验；最后一次代码提交是 2026 年 3 月 16 日，且没有发布版本。
 - **[experimental]** [hermes-skill-distillation](https://github.com/beardthelion/hermes-skill-distillation) by [beardthelion](https://github.com/beardthelion) - 从真实任务中生成 agentic 训练轨迹。一个用来大规模产出微调数据的黑客松项目。
 - **[beta]** [portable-hermes-agent](https://github.com/aivrar/portable-hermes-agent) by [aivrar](https://github.com/aivrar) - Hermes Agent 的便携 Windows 桌面构建，带 Tkinter GUI、会话管理、LM Studio 支持，以及额外的 TTS、音乐、ComfyUI 和工作流工具集。无需安装器或管理员权限，从一个文件夹运行；首次启动时下载内嵌的 Python 运行时。
+- **[experimental]** [Mercury (Hermes Desktop rewrite)](https://github.com/itsflownium/mercury-hermes-rust-rewrite) by [itsflownium](https://github.com/itsflownium) - Hermes Agent Desktop 的独立 Rust 重写。预览版自带 Python 解释器，因此既有 Python 插件仍可运行。不是 Nous Research 官方发布。
+- **[beta]** [Reformed Agent](https://github.com/yungSNAT/reformed-agent) by [yungSNAT](https://github.com/yungSNAT) - Hermes Agent 的 Rust 移植版，分叉自 Hermes Agent Ultra。提供预编译二进制，并可迁移既有的 Hermes home。MIT 仅覆盖本分叉的贡献；上游范围见 LICENSE 和 NOTICE。
 
 <br>
 
