@@ -24,7 +24,8 @@ jobs:
     outputs:
       needs_sync: ${{ steps.check.outputs.needs_sync }}
       upstream_head: ${{ steps.check.outputs.upstream_head }}
-      issue_number: ${{ steps.create_issue.outputs.issue_number }}
+      # 复用已存在的同步 issue 时编号由 check 步骤输出，新建 issue 时由 create_issue 步骤输出
+      issue_number: ${{ steps.check.outputs.issue_number || steps.create_issue.outputs.issue_number }}
     steps:
       - uses: actions/checkout@v4
 
@@ -131,7 +132,7 @@ jobs:
       - name: 生成旧版快照
         run: git show HEAD:README.md > /tmp/README.old
 
-      - name: OpenAI 翻译
+      - name: OpenAI 翻译（含校验重试）
         env:
           # 配置路径（Secret/Variable 的设置位置与排障）见 .github/AUTOMATION.md
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
@@ -140,30 +141,42 @@ jobs:
           OPENAI_MAX_TOKENS: ${{ vars.OPENAI_MAX_TOKENS }}
         run: |
           set -euo pipefail
-          python3 .github/scripts/run_sync_translation.py \
-            --upstream upstream-src/README.md \
-            --current README.md \
-            --agents AGENTS.md \
-            --out /tmp/README.new
-          cp /tmp/README.new README.md
+          # 最多尝试 3 次：每次翻译后立即校验；失败时把校验报告作为反馈注入下一次提示词
+          FEEDBACK=""
+          for ATTEMPT in 1 2 3; do
+            echo "== 第 ${ATTEMPT}/3 次翻译尝试 =="
+            cp /tmp/README.old README.md
+            python3 .github/scripts/run_sync_translation.py \
+              --upstream upstream-src/README.md \
+              --current README.md \
+              --agents AGENTS.md \
+              --out /tmp/README.new \
+              ${FEEDBACK:+--feedback-file /tmp/validation.md}
+            cp /tmp/README.new README.md
 
-          # 复制新引用且本地缺失的图片
-          for img in $(grep -oE 'assets/[^") ]+' README.md | sort -u); do
-            if [ ! -f "$img" ]; then
-              mkdir -p "$(dirname "$img")"
-              cp "upstream-src/$img" "$img" && echo "已复制图片 $img" \
-                || echo "::warning::缺失图片 $img（上游源中也不存在）"
+            # 复制新引用且本地缺失的图片
+            for img in $(grep -oE 'assets/[^") ]+' README.md | sort -u); do
+              if [ ! -f "$img" ]; then
+                mkdir -p "$(dirname "$img")"
+                cp "upstream-src/$img" "$img" && echo "已复制图片 $img" \
+                  || echo "::warning::缺失图片 $img（上游源中也不存在）"
+              fi
+            done
+
+            if python3 .github/scripts/validate_sync.py \
+              --upstream upstream-src/README.md \
+              --candidate README.md \
+              --current /tmp/README.old \
+              --repo-root . > /tmp/validation.md; then
+              echo "结构校验通过（第 ${ATTEMPT} 次尝试）"
+              cat /tmp/validation.md
+              exit 0
             fi
+            echo "::warning::第 ${ATTEMPT} 次翻译未通过结构校验，报告如下"
+            cat /tmp/validation.md
           done
-
-      - name: 结构校验（质量闸门）
-        run: |
-          set -o pipefail
-          python3 .github/scripts/validate_sync.py \
-            --upstream upstream-src/README.md \
-            --candidate README.md \
-            --current /tmp/README.old \
-            --repo-root . | tee /tmp/validation.md
+          echo "3 次尝试均未通过结构校验"
+          exit 1
 
       - name: 直接合入 main 并关闭 issue
         env:

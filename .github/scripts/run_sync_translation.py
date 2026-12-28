@@ -75,6 +75,8 @@ def main():
     p.add_argument("--current", required=True)
     p.add_argument("--agents", required=True)
     p.add_argument("--out", required=True)
+    p.add_argument("--feedback-file", default=None,
+                   help="上一次校验失败报告的路径；提供时会作为修复要求附加到提示词")
     p.add_argument("--max-output-tokens", type=int, default=None)
     args = p.parse_args()
 
@@ -102,7 +104,8 @@ def main():
         "每个章节标题前的 `<a id=\"英文锚点\"></a>`、图片使用本仓库 assets/ 相对路径。\n"
         "5. 上游没有而中文版有的内容原样保留；上游删除的内容随之删除。\n"
         "6. 章节结构（标题数量与层级）与上游一一对应。\n"
-        "7. URL、代码、专有名词保持原样。\n"
+        "7. URL、代码、专有名词保持原样：所有链接（条目仓库、作者主页、assets 路径）必须从上游逐字符复制，"
+        "禁止凭记忆重写仓库名或作者名。\n"
         "8. 若上游引用了 assets/ 下的新图片，保留相对路径引用（文件由流水线负责复制）。\n"
         "输出会被程序自动校验（条目覆盖率、锚点、格式），任何缺漏都会导致整个结果被拒绝。"
     )
@@ -113,8 +116,16 @@ def main():
         f"{upstream}\n\n"
         "=== 当前中文 README（基于上游旧版本，需被更新的对象）===\n"
         f"{current}\n\n"
-        "现在输出更新后的完整中文 README.md 源码。"
     )
+    if args.feedback_file:
+        feedback = read(args.feedback_file)
+        user_prompt += (
+            "=== 上一次输出的结构校验报告（未通过，必须逐条修复后再输出）===\n"
+            f"{feedback}\n\n"
+            "特别注意：报告中「上游条目未覆盖」的仓库必须以与上游完全一致的 URL 出现；"
+            "「多出未知条目」的仓库名多半是你写错了，请到上游 README 中找到正确原文。\n\n"
+        )
+    user_prompt += "现在输出更新后的完整中文 README.md 源码。"
 
     try:
         text = call_model(api_key, base, model, system_prompt, user_prompt, max_tokens)
