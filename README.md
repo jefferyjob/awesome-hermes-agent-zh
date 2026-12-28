@@ -5,13 +5,9 @@
 </p>
 
 <p align="center">
-  <a href="https://www.nyk.dev/oss/awesome-hermes-agent">nyk.dev/oss</a>
-  ·
   <a href="https://github.com/NousResearch/hermes-agent">Hermes Agent</a>
   ·
   <a href="https://github.com/0xNyk/awesome-hermes-agent/blob/main/assets/BRAND.md">品牌资源</a>
-  ·
-  <a href="https://github.com/0xNyk/awesome-hermes-agent/blob/main/SPONSORS.md">赞助</a>
 </p>
 
 # Awesome Hermes Agent
@@ -34,29 +30,6 @@ Hermes Agent 是由 Nous Research 维护的开源 agent。Awesome Hermes Agent �
 > - Hermes Agent: [v0.18.2 (v2026.7.7.2)](https://github.com/NousResearch/hermes-agent/releases/tag/v2026.7.7.2)
 > - 核心仓库: [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent)
 > - 发布版本: [Hermes releases](https://github.com/NousResearch/hermes-agent/releases)
-
----
-
-<a id="featured"></a>
-## 精选推荐
-
-<p align="center">
-  <em>受到在 Hermes Agent 上持续交付的开发者信赖</em>
-</p>
-
-<table align="center">
-  <tr>
-    <td align="center" width="800">
-      <a href="https://github.com/0xNyk/awesome-hermes-agent/blob/main/SPONSORS.md">
-        <img src="https://img.shields.io/badge/Your_logo_here-Featured_listing_from_$199-blue?style=for-the-badge" alt="Featured sponsor slot available" />
-      </a>
-      <br>
-      <sub><strong>Featured 赞助位</strong> · <a href="https://github.com/0xNyk/awesome-hermes-agent/blob/main/SPONSORS.md">了解更多</a> · <a href="https://buy.stripe.com/bJe14o8AT1xL9cZ8on1wY08">立即参与（$199）</a></sub>
-    </td>
-  </tr>
-</table>
-
-> **注意：** Featured 展示位是付费广告投放，并非安全背书。启用社区工具之前，请务必先[检查信任边界](#check-the-trust-boundary)。
 
 ---
 
@@ -105,7 +78,6 @@ Hermes Agent 是由 Nous Research 维护的开源 agent。Awesome Hermes Agent �
 <a id="contents"></a>
 ## 目录
 
-- [精选推荐](#featured)
 - [从哪里开始？](#where-do-i-start)
 - [检查信任边界](#check-the-trust-boundary)
 - [官方资源](#official-resources)
@@ -747,16 +719,6 @@ Hermes Agent 是由 Nous Research 维护的开源 agent。Awesome Hermes Agent �
 
 ---
 
-<div align="center">
-
-**需要为你的团队构建 agent 基础设施、交易系统或 Solana 应用？**
-
-[Builderz](https://builderz.dev) 交付生产级 AI 系统 —— 覆盖 15 个国家的 32+ 产品。
-
-[取得联系](https://builderz.dev) | [赞助 OSS 维护](https://github.com/sponsors/0xNyk) | [Nyk](https://nyk.dev) | [@nykdotdev](https://x.com/nykdotdev)
-
-</div>
-
 <a id="license"></a>
 ## 许可证
 
@@ -767,13 +729,3 @@ Hermes Agent 是由 Nous Research 维护的开源 agent。Awesome Hermes Agent �
 Copyright (c) 2026 0xNyk。完整法律文本见 [LICENSE](LICENSE)。
 
 列表中收录的所有资源各自拥有独立的许可证条款。
-
----
-
-## 从这个仓库到可运转的 Agent OS
-
-来自 [nyk.dev](https://www.nyk.dev) 的低调商业化服务 —— 同一位运营者，范围固定：
-
-- 免费清单：https://www.nyk.dev/resources/agent-os-checklist?utm_source=github&utm_medium=readme&utm_campaign=oss_proof&utm_content=awesome-hermes-agent
-- 自助 Production Agent OS Kit（€149 创始价）：https://www.nyk.dev/go/agent-os-kit?utm_source=github&utm_medium=readme&utm_campaign=oss_proof&utm_content=awesome-hermes-agent
-- 实操服务包：https://www.nyk.dev/consulting?utm_source=github&utm_medium=readme&utm_campaign=oss_proof&utm_content=awesome-hermes-agent#agent-os

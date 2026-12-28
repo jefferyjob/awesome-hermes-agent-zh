@@ -129,6 +129,9 @@ jobs:
           ref: ${{ needs.check.outputs.upstream_head }}
           path: upstream-src
 
+      - name: 剔除上游广告区块（本地删减项，见 AGENTS.md）
+        run: python3 .github/scripts/strip_upstream_ads.py upstream-src/README.md
+
       - name: 生成旧版快照
         run: git show HEAD:README.md > /tmp/README.old
 
