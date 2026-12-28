@@ -16,7 +16,12 @@ concurrency:
 
 env:
   UPSTREAM_REPO: 0xNyk/awesome-hermes-agent
-  WATCH_FILES: "^README\\.md$|^CONTRIBUTING\\.md$|^CHANGELOG\\.md$|^LICENSE$"
+  # 只关注 README——流水线实际同步的只有 README（assets 图片随 README 引用一起复制）。
+  # LICENSE/CHANGELOG/CONTRIBUTING 不自动同步：若上游仅改这些文件，
+  # 旧触发条件会开同步 issue 但翻译产物与当前版本相同，校验必失败（纯噪音）。
+  # 上游更换许可证实体（而非文件措辞调整）几乎必然伴随 README 改动，可被此触发器兜住；
+  # 真发生时按 AGENTS.md 转人工评估。
+  WATCH_FILES: "^README\\.md$"
 
 jobs:
   check:
@@ -98,7 +103,7 @@ jobs:
 
           - 上游仓库：${UPSTREAM_REPO}
           - 目标 SHA：\`${HEAD_SHA}\`
-          - 关注文件（README / CONTRIBUTING / CHANGELOG / LICENSE）发生变化
+          - 上游 README 发生变化（自动同步的唯一内容）
 
           ### 上游最近提交
           ${LOG}
