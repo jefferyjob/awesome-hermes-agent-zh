@@ -35,6 +35,7 @@ gh secret set OPENAI_API_KEY --repo jefferyjob/awesome-hermes-agent-zh
 | `OPENAI_MODEL` | **Variable**（明文） | `gpt-5.1` | 翻译/起草所用模型（**当前配置：`deepseek-flash`**，即 DeepSeek-V4.1-Flash）|
 | `OPENAI_BASE` | **Variable**（明文） | `https://api.openai.com/v1` | API 地址，可指向任意 **OpenAI 兼容端点**（**当前配置：`https://api.deepseek.com/v1`**）|
 | `OPENAI_MAX_TOKENS` | **Variable**（明文） | `32768` | 单次输出上限（当前 80000；deepseek-flash 最大可到 393216）|
+| `OPENAI_MODEL_FALLBACK` | **Variable**（明文） | 空 | 同步翻译备选模型：主模型 3 次全败后改用它再试 2 次（留空不启用；换服务商时注意 `OPENAI_BASE` 是全局的，备选模型须与主模型同端点）|
 | `AUTO_MERGE_DAILY_CAP` | **Variable**（明文） | `10` | 外部 PR 每日自动合并上限，超出转人工（防被刷）|
 
 > **兼容性说明**：脚本统一走 `/chat/completions` 端点，OpenAI 官方、DeepSeek、智谱 BigModel 等 OpenAI 兼容实现均可用。
@@ -47,7 +48,7 @@ gh secret set OPENAI_API_KEY --repo jefferyjob/awesome-hermes-agent-zh
 
 | 场景 | AI 自动处理 | 需要人工 |
 |---|---|---|
-| 上游同步 | 翻译 → 结构校验通过 → **直接合入 main** + 自动关 issue + 推进基线 | 仅翻译/校验失败时（issue 会收到转人工评论）|
+| 上游同步 | 预检自动补齐白名单 → 翻译 → 结构校验 → 失败先**确定性删除幻觉条目**并复检 → 通过后**直接合入 main** + 自动关 issue + 推进基线；主模型 3 次 + 备选模型 2 次兜底 | 无需人工（全败时 issue 保留，次日定时任务自动重试；连续多日失败再人工排查 API/模型）|
 | 资源推荐 issue（核验通过）| 起草条目 → **自动写入 README 合入 main** → 自动关 issue | 仅起草/插入失败时 |
 | 资源推荐 issue（核验不通过）| 附核验理由**自动关闭** | 建议者可评论/重开申诉 |
 | 外部 PR（硬门槛通过 + AI 评审 pass）| lint + 硬门槛 + AI 评审 → **自动 squash 合并** → 评论 + 关闭 | 每日超上限 / 草稿 PR / 合并冲突时转人工 |
@@ -80,9 +81,9 @@ gh secret set OPENAI_API_KEY --repo jefferyjob/awesome-hermes-agent-zh
 - **查看某次运行**：Actions → 点对应工作流 → 点运行记录 → 看各步骤日志（失败步骤有红叉，展开即见报错）
 - **密钥无效 / 401**：检查 `OPENAI_API_KEY` 是否为平台 API key（非 ChatGPT 登录态）、账户是否有余额
 - **定时任务被停用**：GitHub 在仓库 60 天无活动后自动停用定时工作流，到 Actions 页手动 Run workflow 一次即恢复
-- **翻译质量闸门失败**：`.github/scripts/validate_sync.py` 校验未过（条目覆盖/锚点/格式等）→ 同步 issue 会收到失败评论，按 `AGENTS.md` 人工同步
+- **翻译质量闸门失败**：`.github/scripts/validate_sync.py` 校验未过（条目覆盖/锚点/格式等）→ 先确定性修复（`repair_candidate.py` 删幻觉条目）再复检，修不掉的换备选模型重试；全部失败时 issue 收到附校验报告的评论并保留，次日自动重试，无需人工
 - **输出被截断**（finish_reason=length）：调大 `OPENAI_MAX_TOKENS` Variable 或换输出上限更大的模型
-- **本地条目白名单**：`.github/local-entries.txt` 记录本仓库独有、上游没有的条目（自动收录时自动追加）；同步校验据此放行
+- **本地条目白名单**：`.github/local-entries.txt` 记录本仓库独有、上游没有的条目（自动收录时自动追加）；每次同步预检（`reconcile_local_entries.py`）会把 README 里漏记的本地条目自动补进白名单，避免翻译规则与校验规则打架——2026-12-29 issue #42 连续 3 次同步失败即因人工同步（#38）精简白名单时误删了 `ybbms777/deepseek-pricing-panel`
 - **同步基线**：`.github/upstream-sync-ref` 存放已处理的上游 commit SHA（同步成功后由流水线自动推进）；异常时可比对该文件与上游 HEAD
 
 ## 五、成本与安全备忘

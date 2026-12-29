@@ -110,7 +110,7 @@ jobs:
 
           ### 处理方式
 
-          OpenAI 自动翻译流水线已启动：翻译通过结构校验后会**直接合入 main** 并自动关闭本 issue；失败时会在本 issue 评论并转人工处理。
+          OpenAI 自动翻译流水线已启动：翻译通过结构校验后会**直接合入 main** 并自动关闭本 issue；失败时会在本 issue 评论，issue 保留待定时任务自动重试，无需人工介入。
           EOF
           )
 
@@ -135,56 +135,97 @@ jobs:
           path: upstream-src
 
       - name: 剔除上游广告区块（本地删减项，见 AGENTS.md）
-        run: python3 .github/scripts/strip_upstream_ads.py upstream-src/README.md
+        run: python3 -I .github/scripts/strip_upstream_ads.py upstream-src/README.md
+
+      - name: 预检对齐本地条目白名单（自愈，防规则冲突死锁）
+        run: python3 -I .github/scripts/reconcile_local_entries.py \
+          --readme README.md --upstream upstream-src/README.md
 
       - name: 生成旧版快照
         run: git show HEAD:README.md > /tmp/README.old
 
-      - name: OpenAI 翻译（含校验重试）
+      - name: OpenAI 翻译（校验 + 确定性修复 + 备选模型兜底）
         env:
           # 配置路径（Secret/Variable 的设置位置与排障）见 .github/AUTOMATION.md
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           OPENAI_BASE: ${{ vars.OPENAI_BASE }}
           OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
           OPENAI_MAX_TOKENS: ${{ vars.OPENAI_MAX_TOKENS }}
+          OPENAI_MODEL_FALLBACK: ${{ vars.OPENAI_MODEL_FALLBACK }}
         run: |
           set -euo pipefail
-          # 最多尝试 3 次：每次翻译后立即校验；失败时把校验报告作为反馈注入下一次提示词
+          # 主模型最多 3 次；全败后若配置了 OPENAI_MODEL_FALLBACK 则换备选模型再试 2 次。
+          # 每次翻译后先校验；失败先做确定性修复（删除模型幻觉条目并复检），
+          # 仍失败才把校验报告作为反馈注入下一次提示词——模型修不掉的机器可修。
+          MODELS=("${OPENAI_MODEL:-gpt-5.1}")
+          if [ -n "${OPENAI_MODEL_FALLBACK:-}" ] && [ "${OPENAI_MODEL_FALLBACK}" != "${OPENAI_MODEL:-}" ]; then
+            MODELS+=("${OPENAI_MODEL_FALLBACK}")
+          fi
+
           FEEDBACK=""
-          for ATTEMPT in 1 2 3; do
-            echo "== 第 ${ATTEMPT}/3 次翻译尝试 =="
-            cp /tmp/README.old README.md
-            python3 .github/scripts/run_sync_translation.py \
-              --upstream upstream-src/README.md \
-              --current README.md \
-              --agents AGENTS.md \
-              --out /tmp/README.new \
-              ${FEEDBACK:+--feedback-file /tmp/validation.md}
-            cp /tmp/README.new README.md
+          ATTEMPT=0
+          SUCCESS=0
+          for MODEL in "${MODELS[@]}"; do
+            if [ "$SUCCESS" -eq 1 ]; then break; fi
+            TRIES=3
+            for i in $(seq 1 "$TRIES"); do
+              ATTEMPT=$((ATTEMPT+1))
+              echo "== 模型 ${MODEL} · 第 ${i}/${TRIES} 次（总第 ${ATTEMPT} 次）=="
+              cp /tmp/README.old README.md
+              python3 -I .github/scripts/run_sync_translation.py \
+                --upstream upstream-src/README.md \
+                --current README.md \
+                --agents AGENTS.md \
+                --out /tmp/README.new \
+                --model "$MODEL" \
+                ${FEEDBACK:+--feedback-file /tmp/validation.md} \
+                || { echo "::warning::模型调用失败，跳过本次"; continue; }
+              cp /tmp/README.new README.md
 
-            # 复制新引用且本地缺失的图片
-            for img in $(grep -oE 'assets/[^") ]+' README.md | sort -u); do
-              if [ ! -f "$img" ]; then
-                mkdir -p "$(dirname "$img")"
-                cp "upstream-src/$img" "$img" && echo "已复制图片 $img" \
-                  || echo "::warning::缺失图片 $img（上游源中也不存在）"
+              # 复制新引用且本地缺失的图片
+              for img in $(grep -oE 'assets/[^") ]+' README.md | sort -u); do
+                if [ ! -f "$img" ]; then
+                  mkdir -p "$(dirname "$img")"
+                  cp "upstream-src/$img" "$img" && echo "已复制图片 $img" \
+                    || echo "::warning::缺失图片 $img（上游源中也不存在）"
+                fi
+              done
+
+              if python3 -I .github/scripts/validate_sync.py \
+                --upstream upstream-src/README.md \
+                --candidate README.md \
+                --current /tmp/README.old \
+                --repo-root . > /tmp/validation.md; then
+                echo "结构校验通过（第 ${ATTEMPT} 次尝试，模型 ${MODEL}）"
+                cat /tmp/validation.md
+                SUCCESS=1
+                break
               fi
-            done
 
-            if python3 .github/scripts/validate_sync.py \
-              --upstream upstream-src/README.md \
-              --candidate README.md \
-              --current /tmp/README.old \
-              --repo-root . > /tmp/validation.md; then
-              echo "结构校验通过（第 ${ATTEMPT} 次尝试）"
+              # 确定性自修复：删除候选中既不在上游也不在白名单的条目行，随后立即复检
+              python3 -I .github/scripts/repair_candidate.py \
+                --candidate README.md --upstream upstream-src/README.md
+              if python3 -I .github/scripts/validate_sync.py \
+                --upstream upstream-src/README.md \
+                --candidate README.md \
+                --current /tmp/README.old \
+                --repo-root . > /tmp/validation.md; then
+                echo "确定性修复幻觉条目后校验通过（第 ${ATTEMPT} 次尝试，模型 ${MODEL}）"
+                cat /tmp/validation.md
+                SUCCESS=1
+                break
+              fi
+
+              echo "::warning::第 ${ATTEMPT} 次尝试未通过校验（已含确定性修复），报告如下"
               cat /tmp/validation.md
-              exit 0
-            fi
-            echo "::warning::第 ${ATTEMPT} 次翻译未通过结构校验，报告如下"
-            cat /tmp/validation.md
+              FEEDBACK=1
+            done
           done
-          echo "3 次尝试均未通过结构校验"
-          exit 1
+
+          if [ "$SUCCESS" -ne 1 ]; then
+            echo "全部尝试均未通过结构校验"
+            exit 1
+          fi
 
       - name: 直接合入 main 并关闭 issue
         env:
@@ -218,11 +259,25 @@ jobs:
           gh issue close "$ISSUE" --reason completed
           echo "已合入 main 并关闭 issue #$ISSUE"
 
-      - name: 失败时通知人工处理
+      - name: 全部尝试失败时评论 issue（保留待自动重试）
         if: failure()
         env:
           GH_TOKEN: ${{ github.token }}
           ISSUE: ${{ needs.check.outputs.issue_number }}
         run: |
-          gh issue comment "${ISSUE:-}" --body "⚠️ 自动翻译或校验失败，请按 \`AGENTS.md\` 的「上游同步流程」人工同步本仓库。" \
-            || echo "::warning::翻译失败且未能评论 issue"
+          REPORT="（无校验报告：模型调用本身失败，详情见运行日志）"
+          if [ -f /tmp/validation.md ]; then REPORT="$(cat /tmp/validation.md)"; fi
+          gh issue comment "${ISSUE:-}" --body "$(cat <<EOF
+          ⚠️ 自动翻译主模型与备选模型均未通过结构校验，本次未合入。**无需人工介入**：
+          本 issue 会保留，明天的定时任务会自动重试；也可在
+          [Actions](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/workflows/sync-check.yml) 手动触发立即重试。
+
+          <details><summary>最后一次校验报告</summary>
+
+          ${REPORT}
+
+          </details>
+
+          运行日志：${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}
+          EOF
+          )" || echo "::warning::翻译失败且未能评论 issue"

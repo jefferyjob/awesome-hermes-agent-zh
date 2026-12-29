@@ -69,6 +69,18 @@ def strip_fences(text):
     return m.group(1) if m else text.strip()
 
 
+GITHUB_URL_RE = re.compile(r"https?://github\.com/([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)")
+
+
+def entry_repos(text):
+    """提取条目行中的 owner/repo 集合（与 validate_sync.py 一致）。"""
+    repos = set()
+    for line in text.splitlines():
+        if line.startswith("- **["):
+            repos |= set(GITHUB_URL_RE.findall(line))
+    return repos
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--upstream", required=True)
@@ -77,6 +89,8 @@ def main():
     p.add_argument("--out", required=True)
     p.add_argument("--feedback-file", default=None,
                    help="上一次校验失败报告的路径；提供时会作为修复要求附加到提示词")
+    p.add_argument("--model", default=None,
+                   help="覆盖 OPENAI_MODEL 环境变量（工作流的备选模型兜底用）")
     p.add_argument("--max-output-tokens", type=int, default=None)
     args = p.parse_args()
 
@@ -85,12 +99,23 @@ def main():
         print("错误: 未设置 OPENAI_API_KEY", file=sys.stderr)
         return 2
     base = os.environ.get("OPENAI_BASE") or "https://api.openai.com/v1"
-    model = os.environ.get("OPENAI_MODEL") or "gpt-5.1"
+    model = args.model or os.environ.get("OPENAI_MODEL") or "gpt-5.1"
     max_tokens = args.max_output_tokens or int(os.environ.get("OPENAI_MAX_TOKENS") or "32768")
 
     upstream = read(args.upstream)
     current = read(args.current)
     agents = read(args.agents)
+
+    # 本地独有条目显式成清单注入提示词，避免模型在「保留本地内容」与
+    # 「不增删条目」两条规则之间自行猜测（2026-12-29 issue #42 的教训）
+    local_only = sorted(entry_repos(current) - entry_repos(upstream))
+    local_block = ""
+    if local_only:
+        local_block = (
+            "=== 本地独有条目（当前中文版有、上游没有，必须逐条原样保留，不得删除、不得改写链接与描述）===\n"
+            + "\n".join(f"- {r}" for r in local_only)
+            + "\n\n"
+        )
 
     system_prompt = (
         "你是维护一个 GitHub awesome 列表中文翻译镜像的资深技术译者兼工程师。\n"
@@ -126,9 +151,10 @@ def main():
             "=== 上一次输出的结构校验报告（未通过，必须逐条修复后再输出）===\n"
             f"{feedback}\n\n"
             "特别注意：报告中「上游条目未覆盖」的仓库必须以与上游完全一致的 URL 出现；"
-            "「多出未知条目」的仓库名多半是你写错了，请到上游 README 中找到正确原文。\n\n"
+            "「多出未知条目」的仓库既不在上游、也不在上面「本地独有条目」清单里，"
+            "是你编造出来的，必须删除对应条目行；若与清单里的仓库相近，以清单中的写法为准。\n\n"
         )
-    user_prompt += "现在输出更新后的完整中文 README.md 源码。"
+    user_prompt += local_block + "现在输出更新后的完整中文 README.md 源码。"
 
     try:
         text = call_model(api_key, base, model, system_prompt, user_prompt, max_tokens)

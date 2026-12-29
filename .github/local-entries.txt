@@ -2,3 +2,4 @@ Xquik-dev/hermes-tweet
 rocosen/flashdata-mcp
 flashdatadev/flashdata-mcp
 worklittle/jobs-mcp
+ybbms777/deepseek-pricing-panel
