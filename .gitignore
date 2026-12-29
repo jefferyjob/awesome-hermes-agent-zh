@@ -9,3 +9,6 @@ AGENTS.md
 *.swp
 *.swo
 *~
+# Python 编译产物
+__pycache__/
+*.pyc
