@@ -138,8 +138,7 @@ jobs:
         run: python3 -I .github/scripts/strip_upstream_ads.py upstream-src/README.md
 
       - name: 预检对齐本地条目白名单（自愈，防规则冲突死锁）
-        run: python3 -I .github/scripts/reconcile_local_entries.py \
-          --readme README.md --upstream upstream-src/README.md
+        run: python3 -I .github/scripts/reconcile_local_entries.py --readme README.md --upstream upstream-src/README.md
 
       - name: 生成旧版快照
         run: git show HEAD:README.md > /tmp/README.old
