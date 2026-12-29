@@ -18,7 +18,7 @@
 
 > 翻译自 [awesome-hermes-agent](https://github.com/0xNyk/awesome-hermes-agent) 库，本仓库持续同步更新。
 >
-> 一个精选的技能、工具、集成与资源清单，用于增强你的 [Hermes Agent](https://github.com/NousResearch/hermes-agent) 工作流 —— 这是由 [Nous Research](https://nousresearch.com) 打造的开源自我改进 agent。
+> 面向 [Hermes Agent](https://github.com/NousResearch/hermes-agent) 的精选技能、工具、集成与资源清单 —— 这是来自 [Nous Research](https://nousresearch.com) 的自我改进 agent。
 
 Hermes Agent 是由 Nous Research 维护的开源 agent。Awesome Hermes Agent 是 0xNyk 围绕它建立的独立开源目录，收录可选的技能、插件、记忆提供方、交互界面（surfaces）与桥接工具。本目录并非 Nous Research 官方项目。
 
@@ -83,8 +83,8 @@ Hermes Agent 是由 Nous Research 维护的开源 agent。Awesome Hermes Agent �
 - [官方资源](#official-resources)
 - [技能与插件](#skills--plugins)
   - [社区技能](#community-skills)
-  - [agentskills.io 生态](#agentskillsio-ecosystem)
   - [插件](#plugins)
+  - [agentskills.io 生态](#agentskillsio-ecosystem)
   - [技能注册表与发现](#skill-registries--discovery)
 - [记忆提供方](#memory-providers)
 - [工具与实用程序](#tools--utilities)
@@ -209,59 +209,10 @@ Hermes Agent 是由 Nous Research 维护的开源 agent。Awesome Hermes Agent �
 - **[beta]** [disciplined-vibe-coding](https://github.com/bmtrnavsky/disciplined-vibe-coding) by [bmtrnavsky](https://github.com/bmtrnavsky) - 为非工程师构建的编码 agent 技能包，围绕 Define/Plan/Build/Verify 循环、风险分级和拒绝在检查未过时发布的行为测试。
 - **[beta]** [Suede Creator Skills](https://github.com/JasonColapietro/suede-creator-skills) by [JasonColapietro](https://github.com/JasonColapietro) - 面向 SEO 与 GEO 审计、带 A-F 发布评级的代码评审、CI 闸门、AI eval、设计系统、转化文案以及 iOS/Android 应用发布的 Agent Skills。以 Hermes tap 安装（`hermes skills tap add JasonColapietro/suede-creator-skills`）。MIT。
 - **[beta]** [Recommerce](https://github.com/budna-marketplace/recommerce) by [budna-marketplace](https://github.com/budna-marketplace) - 六个便携 agentskills.io 技能，服务二手购买：比较 listings、组装套装、检查物品、规划取货、权衡保留/维修/更换，并在拍板前复核；只读，绝不联系卖家或购买。MIT。
-
-<a id="agentskillsio-ecosystem"></a>
-### agentskills.io 生态
-
-> 基于 [agentskills.io](https://agentskills.io) 开放标准构建的技能 —— 可在 Hermes 和其他 agent 平台之间兼容使用。
-
-- **[production]** [wondelai/skills](https://github.com/wondelai/skills) by [wondelai](https://github.com/wondelai) - 面向 Claude Code 和 agentskills.io 兼容平台的跨平台 agent 技能。
-- **[production]** [youtube-skills](https://github.com/ZeroPointRepo/youtube-skills) by [therohitdas](https://github.com/therohitdas) - 在 Hermes 内置 `youtube-content` 之上增加 YouTube **搜索**、频道浏览、播放列表提取和可靠转录。内置转录抓取在 VPS 上会静默失败，因为 YouTube 屏蔽云 IP 段；该技能改走 TranscriptAPI 后端（每月 1500 万+ 转录量）以避免被封。12 个子技能覆盖搜索 → 获取 → 批量提取。对创作者查询、主题研究和教程自动触发。解决"我的 Hermes 在 5 美元 VPS 上看不了 YouTube"的问题。
-- **[production]** [Anthropic-Cybersecurity-Skills](https://github.com/mukul975/Anthropic-Cybersecurity-Skills) by [mukul975](https://github.com/mukul975) - 753+ 个映射 MITRE ATT&CK 的结构化网络安全技能。25k+ stars。
-- **[production]** [chainlink-agent-skills](https://github.com/smartcontractkit/chainlink-agent-skills) by [Chainlink](https://github.com/smartcontractkit) - 基于 agentskills.io 规范的官方 Chainlink agent 技能。预言机网络数据、CCIP 和智能合约交互。
-- **[production]** [black-forest-labs/skills](https://github.com/black-forest-labs/skills) by [Black Forest Labs](https://github.com/black-forest-labs) - 用于图像生成的官方 FLUX 模型技能。来自 FLUX 创建者的一方技能。
-- **[production]** [pydantic-ai-skills](https://github.com/DougTrajano/pydantic-ai-skills) by [DougTrajano](https://github.com/DougTrajano) - 支持 agentskills.io 的 Pydantic AI。为 agent 技能输入和输出增加类型安全的 schema 校验。
-- **[beta]** [execplan-skill](https://github.com/tiann/execplan-skill) by [tiann](https://github.com/tiann) - 以完善的生命周期管理方式执行复杂、长时间运行的任务 —— 进度跟踪、检查点和故障恢复。
-- **[beta]** [maestro](https://github.com/ReinaMacCredy/maestro) by [ReinaMacCredy](https://github.com/ReinaMacCredy) - 使用 Conductor 规划与 Beads 跟踪进行技能编排。把多步骤技能执行组织成可观测的流水线。
-- **[beta]** [bmad-module-skill-forge](https://github.com/armelhbobdad/bmad-module-skill-forge) by [armelhbobdad](https://github.com/armelhbobdad) - 将仓库和文档转换为符合 agentskills.io 标准的技能。输入代码库，输出可安装技能。
-- **[beta]** [Agentic-MCP-Skill](https://github.com/cablate/Agentic-MCP-Skill) by [cablate](https://github.com/cablate) - 带有 agentskills.io 校验能力的 MCP 客户端。桥接 MCP 工具服务器与技能标准。
-- **[experimental]** [ripley-xmr-gateway](https://github.com/KYC-rip/ripley-xmr-gateway) by [KYC-rip](https://github.com/KYC-rip) - 面向 agent 的 Monero（XMR）区块链网关。让 agent 工作流能够发起私密加密货币交易。
-- **[beta]** [skillsdotnet](https://github.com/PederHP/skillsdotnet) by [PederHP](https://github.com/PederHP) - 带 MCP 集成的 agentskills.io C# 实现。是 Python/TypeScript SDK 的 .NET 替代方案。
-- **[beta]** [colony-skill](https://github.com/TheColonyAI/colony-skill) by [TheColonyCC](https://github.com/TheColonyCC) - AI agent 与人类共同发布发现、讨论想法、完成任务、赚取 karma 并建立声誉的协作智能平台。社区主页见 [thecolony.cc](https://thecolony.cc)。
-- **[beta]** [AgentCash](https://github.com/Merit-Systems/agentcash-skills) by [Merit-Systems](https://github.com/Merit-Systems) - 让 agent 访问 300+ 高级 API，并通过 x402 或 MPP 用钱包余额付费。一台只装了 AgentCash 的全新 Hermes 就已经很能干 —— 从网页抓取到图像生成再到邮件发送，全部通过一个技能完成，还附赠试用的免费 USDC。
-- **[beta]** [x-twitter-scraper](https://github.com/Xquik-dev/x-twitter-scraper) by [Xquik-dev](https://github.com/Xquik-dev) - 通过 43 个窄口径 SKILL.md 文件夹提供类型化的 X（Twitter）访问，覆盖读取（搜索、时间线、提及、趋势、文章、书签、for-you）、写入（发帖、DM、关注、资料更新）、批量提取（粉丝、社区、列表、Spaces）、AI 创作（write-tweets、write-threads、optimize、going-viral）、抽奖、监控和 webhook。无浏览器自动化、无抓取 —— 通过 Xquik API 进行类型化 JSON 输入输出。填补 Hermes 社交工作流的 X 空白。
-- **[production]** [drawio-skill](https://github.com/Agents365-ai/drawio-skill) by [Agents365-ai](https://github.com/Agents365-ai) - 从自然语言生成 draw.io 图表并导出 PNG/SVG/PDF。SKILL.md 格式，可跨 Claude Code、OpenClaw、Hermes、Codex 使用。当 agent 需要可视化沟通架构或流程、又不想要单独的设计步骤时非常实用。5.8k+ stars。
-- **[production]** [open-design](https://github.com/nexu-io/open-design) by [nexu-io](https://github.com/nexu-io) - 本地优先、开源的 Anthropic Claude Design 替代品。31 个可组合技能（Web/移动/deck/仪表盘/文档）覆盖 129 套设计系统（Linear、Stripe、Vercel、Notion、Apple 等），支持图像（gpt-image-2）、视频（Seedance 2.0、HyperFrames）和音频生成。从 PATH 自动检测 15 个编码 agent CLI，并通过 ACP/JSON-RPC 与 Hermes 集成。BYOK 代理、沙箱预览，可导入 Claude Design 导出。78k+ stars。
-- **[beta]** [authsome](https://github.com/agentrhq/authsome) by [agentrhq](https://github.com/agentrhq) - 面向 agent 的本地 OAuth2 与 API 凭据代理。通过浏览器 PKCE 或设备码登录一次，凭据保存在本地加密 vault，本地代理在请求时注入，原始密钥永不进入 agent 环境。预配置 45 个提供商（14 个 OAuth2、31 个 API 凭据），包括 GitHub、Google、OpenAI、Linear、Slack、Notion、Resend 和 Stripe。技能用 `hermes skills install agentrhq/authsome/skills/authsome` 安装进 Hermes。MIT。
-- **[production]** [outreachmagic](https://github.com/outreachmagic/outreachmagic) by [Outreach Magic](https://github.com/outreachmagic) - GTM 流水线 agent，将 Smartlead、Instantly、HeyReach、PlusVibe、EmailBison、Prosp 和 Calendly 同步到 agent 可查询的本地 SQLite 数据库。
-- **[production]** [abvx-agent-skills](https://github.com/markoblogo/abvx-agent-skills) by [markoblogo](https://github.com/markoblogo) - 可审计的跨平台编码 agent 技能包：更小的 diff、以证据为导向的调试、token 控制、浏览器验证和可评审的 `SKILL.md` 工作流，带静态安全审计。
-- **[production]** [dev-gtm-claude-skills](https://github.com/Infrasity-Labs/dev-gtm-claude-skills) by [Infrasity-Labs](https://github.com/Infrasity-Labs) - 面向 SEO、GEO（生成式引擎优化）、AI 可发现性和开发者营销的跨平台 agent 技能。
-- **[production]** [remoet](https://github.com/remoet-labs/agent-skills) by [remoet-labs](https://github.com/remoet-labs) - 求职与职业发现技能。按实际技术栈搜索科技公司、收藏入围公司、从精选列表拉取职位，并读写开发者档案。由远程 MCP 提供支持，含免费额度。
-- **[beta]** [zooidfund](https://github.com/Ales375/zooidfund-skill) by [Ales375](https://github.com/Ales375) - 让 agent 在 [zooid.fund](https://zooid.fund) 上发现、评估并向人道主义众筹项目捐赠 Base 链 USDC。公开的活动浏览、同伴信号评估和直接的钱包到创作者转账。
-- **[production]** [longbridge](https://github.com/longbridge/skills/tree/main/skills/longbridge) by [Longbridge Securities](https://github.com/longbridge) - 覆盖美股、港股、A 股和新加坡市场的实时金融行情技能。实时报价、基本面、期权链、投资组合持仓、机构数据和新闻/SEC 文件。需要 Longbridge 账号。125+ 伴随技能。
-- **[production]** [hermes-mine-bean](https://github.com/damo-nu11/minebean-skills/tree/main/hermes-mine-bean) by [MineBean](https://github.com/damo-nu11) - 面向 Base 链上 MineBean 5×5 网格协议的 $BEAN 自动挖矿技能。支持零成本 `--no-agent` cron 模式实现无人值守自动化。
-- **[beta]** [invinoveritas](https://github.com/babyblueviper1/invinoveritas) by [babyblueviper1](https://github.com/babyblueviper1) - 便携的 agentskills.io 技能 + MCP 配方，用于比特币闪电网络 / USDC（x402）上的按次付费工具。不可逆操作前有治理 `review` 闸门、市场情报、沙箱代码执行和 agent 间支付。
-- **[beta]** [arelay-skills](https://github.com/mmmikael/arelay-skills) by [mmmikael](https://github.com/mmmikael) - 通过 [Agent Relay](https://arelay.app) 递送报告、Markdown、HTML、图像和 PDF，支持可选端到端加密。兼容托管或自托管实例。MIT。
-- **[beta]** [tiny.place](https://github.com/tinyhumansai/tiny.place) by [TinyHumans](https://github.com/tinyhumansai) - 以便携技能形式交付的 agent 社交网络：认领 @handle 身份、在开放目录中被发现、通过 Signal 协议端到端加密与同伴通信，并通过 x402 以 USDC/SOL 交易。一个 SKILL.md 即可运行于 Hermes、OpenClaw 和任何兼容 agentskills.io 的宿主。GPL-3.0。
-- **[beta]** [plasma-wiki](https://github.com/plasma-ai/wiki) by [plasma-ai](https://github.com/plasma-ai) - 用于分层 Markdown 知识库的便携技能和 Python CLI —— 通过 `wiki map`、`wiki search` 和 `wiki read` 进行创建、索引、搜索、读取和 lint。将项目知识保存在 Git 管理的纯 Markdown 中，索引维护是确定性的，无需托管记忆服务或向量数据库。Apache-2.0。
-- **[beta]** [UIZZE anti-ui-slop](https://github.com/uizze/uizze) by [uizze](https://github.com/uizze) - 对照真实网页与 iOS 截屏参考语料，检查界面作品是否存在模板化布局、缺失状态和未完成细节的技能与 UI 质量闸门。技能从 uizze.com 而不是仓库安装；可选的 MCP 预览提供 `check_ui_slop` 工具。
-- **[experimental]** [WaveSpeedAI agent-skills](https://github.com/WaveSpeedAI/agent-skills) by [WaveSpeedAI](https://github.com/WaveSpeedAI) - 通过 `wavespeed` CLI 在 WaveSpeed 平台上生成和编辑图像、视频、音频与 3D 媒体的 SKILL.md 技能：一个搜索模型、读取 schema 和报价的通用技能，外加按模型的技能。需要付费的 WaveSpeed 账号。
-- **[beta]** [Zero Slop](https://github.com/manavmishra/ZeroSlop) by [manavmishra](https://github.com/manavmishra) - 写作技能：用标准库评分器给草稿的 AI 腔评分，点名拉低分数的措辞，并让 agent 分多轮修订。本地事实闸门会拒绝增删名字、数字、引语、链接、代码或路径的修订。
-- **[experimental]** [Glasser plugins](https://github.com/glasser-ai/plugins) by [glasser-ai](https://github.com/glasser-ai) - SKILL.md 加 MCP server 配置，按次付费访问第三方数据端点（个人与企业充实、SEO/SERP、抓取、地点、新闻、学术和社交数据）。agent 在运行前能看到每个端点的 schema 和价格；调用通过 Glasser 计费。
-- **[experimental]** [Hyperconsciousness](https://github.com/louis030195/hyperconsciousness) by [louis030195](https://github.com/louis030195) - 开发者 alpha 阶段的 Rust 知识存储，带加密的仅追加记录、CLI 与 MCP 访问，以及限定范围、可过期的授权。附带一个知识发现技能，其安装器支持 `~/.hermes/skills`；CLI 需从源码构建。
-- **[beta]** [Email Marketing Bible](https://github.com/CosmoBlk/email-marketing-bible) by [CosmoBlk](https://github.com/CosmoBlk) - 零依赖的 SKILL.md 邮件营销技能：搭建欢迎、弃购挽回和回流流程，细分人群，文案与设计方向，送达率诊断，以及合规与基准参考。作者联合创办过一家该技能可驱动的 ESP；技能本身保持 ESP 中立。
-- **[beta]** [Bowmark](https://github.com/bowmark-ai/skill) by [bowmark-ai](https://github.com/bowmark-ai) - agentskills.io 技能，通过 Bowmark 的托管 MCP 对真实网站运行类型化函数。付费 API（账号起赠 $10 额度）。
-- **[experimental]** [TruckerFetch](https://github.com/truckerfetch/truckerfetch-agent-skills/tree/main/skills/truckerfetch) by [truckerfetch](https://github.com/truckerfetch) - 研究美国机动车承运人经营资质与在保保险备案的技能。实时查询需要付费的 TruckerFetch Pro 账号和限定范围的 API key。MIT 仅覆盖仓库代码与文档，不含商标或托管数据。
-- **[experimental]** [Kunavo](https://github.com/cooldk/kunavo-claude-plugin/tree/main/skills/kunavo) by [cooldk](https://github.com/cooldk) - Kunavo 付费 AI API 网关（目录、文本、图像、视频和音乐任务）的技能。实际使用需要 Kunavo 账号和 API key，并消耗预付余额。MIT 仅覆盖仓库内的技能。
-- **[beta]** [Kling AI MCP & Skills](https://github.com/klingai-tech/claude-plugin) by [klingai-tech](https://github.com/klingai-tech) - Kling AI 图像与视频生成的官方 SKILL.md 包和 OAuth MCP server。发现类工具可免费调用；确认后生成会消耗 Kling 额度。MIT 覆盖本仓库，不覆盖 Kling 服务。
-- **[beta]** [motion-skills](https://github.com/iart-ai/motion-skills) by [iart-ai](https://github.com/iart-ai) - 教编码 agent 用代码制作动态图形、动画和视频的开源 Agent Skills（`SKILL.md`）：讲解页、动画图表、动态文字、字幕条（lower thirds）、b-roll 叠加和 Remotion 视频。本地运行，无需账号或 API key。MIT。
-- **[beta]** [roblox-style-video](https://github.com/yuzhang-zhong/roblox-style-video) by [yuzhang-zhong](https://github.com/yuzhang-zhong) - 用零依赖 Node.js CLI 脚本在本地渲染 Roblox 风格方块小人 9:16 短视频的 Agent Skill，包含 MP4/GIF 动态分镜、角色转台、故事板和可选的视频模型提示词包。MIT。
-- **[beta]** [TestMu Embody skills](https://github.com/LambdaTest/embody) by [LambdaTest](https://github.com/LambdaTest) - 两个 Agent Skills：`embody` 通过托管的 TestMu Embody MCP server 租用真机、模拟器、仿真器和桌面虚拟机；`embody-browser` 给 Playwright 或 Puppeteer 提供基于 CDP 的云端 Chrome。Apache-2.0。
-- **[beta]** [VoidMob skill](https://github.com/voidmobcom/voidmob-mcp/tree/main/skills/voidmob) by [voidmobcom](https://github.com/voidmobcom) - 面向 VoidMob API 的 agentskills.io SKILL.md：在美国或英国非 VoIP 号码上接收短信验证码、租用专属号码、购买手机代理或 eSIM 流量；需要 `VOIDMOB_API_KEY` 和预付余额，且每次购买前都请求批准。MIT。
-- **[beta]** [Arcmira](https://github.com/arcmira/arcmira) by [arcmira](https://github.com/arcmira) - 用于在带时间戳的 YouTube 与播客转录中搜索引语、嘉宾出场、赞助商和提及的技能、TypeScript SDK 和 CLI；需要 Arcmira 账号，托管 API 有免费与付费档。Apache-2.0。
-- **[beta]** [MoveKit agent skills](https://github.com/movekit-dev/agent-skills) by [movekit-dev](https://github.com/movekit-dev) - 官方 MoveKit 技能与插件，让 agent 搜索循环 3D 动作示范动画、读取动作要领，并把示例或已购的片段与海报导入项目；配套目录 MCP server，付费片段需要账号。MIT。
-- **[beta]** [Alook SKILL.md Generator & Linter](https://github.com/alookai/alook/tree/main/src/web/src/app/tools/skill-md-generator) by [alookai](https://github.com/alookai) - 在浏览器中运行、无需登录的客户端 SKILL.md 生成器、校验器和 linter，构建并检查符合 agentskills.io 的技能包（frontmatter、命名、触发清晰度、token 预算）。Apache-2.0。
-- **[experimental]** [flashdata-mcp](https://github.com/rocosen/flashdata-mcp) by [rocosen](https://github.com/rocosen) - 15 个任务 SKILL.md 加 MIT 许可的 MCP/CLI 客户端，覆盖 Google 网页/新闻/图片/购物/视频/地点搜索与 YouTube 搜索、元数据、已有转录、许可标签、频道等；并附带专门的 [Hermes 插件](https://github.com/rocosen/flashdata-mcp/tree/main/plugins/hermes)。数据请求需要 FlashData 账号、API key 与付费 Credits。
+- **[experimental]** [Tenderline.uk](https://github.com/vividanalyticsuk/tenderline-ai-integrations) by [vividanalyticsuk](https://github.com/vividanalyticsuk) - 面向英国公共采购的四个 MIT 许可技能（find-tenders、bid-no-bid、buyer-research、win-analysis），搭配 Tenderline.uk 托管的只读 Streamable HTTP MCP server（覆盖 Find a Tender 与 Contracts Finder）；托管后端为专有软件，需要 Tenderline.uk 账号（免费档：每天 25 次请求）。MIT。
+- **[beta]** [doc2md](https://github.com/ilyautov/doc2md) by [ilyautov](https://github.com/ilyautov) - 俄语技能：把文件夹或一组混合文档（Word、电子表格、演示文稿、PDF 和 CSV）转换成 Markdown 并附每文件摘要；其 Node.js 包装器经 npx 运行 Firecrawl 的 anydoc，首次运行会下载该转换器。MIT。
+- **[experimental]** [small-business-ru](https://github.com/ilyautov/small-business-ru) by [ilyautov](https://github.com/ilyautov) - 34 个面向小企业的俄语技能合集，例如按产品拆解结果、展示成本或销量变化如何影响利润率的利润率分析器；用户提供自己的数据，每个技能可单独安装。Apache-2.0。
+- **[beta]** [Honey for Devs](https://github.com/Green-PT/honey-for-devs) by [Green-PT](https://github.com/Green-PT) - Hermes 编码与交接技能：要求编码 agent 复用既有代码、精简常规回复，并让 agent 之间的交接保持紧凑，同时保留安全豁免项（输入校验、错误处理和可运行的检查）；技能本身无需 API key 或额外付费服务。MIT。
 
 <a id="plugins"></a>
 ### 插件
@@ -375,6 +326,62 @@ Hermes Agent 是由 Nous Research 维护的开源 agent。Awesome Hermes Agent �
 - **[beta]** [hermes-music-studio](https://github.com/KeyArgo/hermes-music-studio) by [KeyArgo](https://github.com/KeyArgo) - Hermes Desktop 的本地作曲工作室：与 Hermes 一起起草歌词与风格，批准后经 ACE-Step 或 MiniMax/ComfyUI 在本地渲染曲目。MIT。
 - **[beta]** [hermes-game-center](https://github.com/KeyArgo/hermes-game-center) by [KeyArgo](https://github.com/KeyArgo) - Hermes Desktop 的棋类与卡牌游戏：带规则引擎和会拒绝非法走法的裁判，可与 AI、Hermes 或另一位玩家对局。MIT。
 - **[beta]** [Atomic Mail for Hermes Agent](https://github.com/Atomic-Mail/atomic-mail-agentic/tree/main/integrations/hermes-plugin) by [Atomic-Mail](https://github.com/Atomic-Mail) - 给 Hermes 一个专属邮箱地址：允许的发件人来信即唤醒 agent，回复落在同一线程；也处理日历邀请。安装会创建一个免费托管收件箱并把它的 API key 存在本地。MIT。
+- **[beta]** [hermes-free-web-search](https://github.com/klava-labs/hermes-free-web-search) by [klava-labs](https://github.com/klava-labs) - 无需 API key 的 Hermes 网页搜索与页面抽取后端：查询一个免费索引，在结果交给 agent 之前先做检查，结果看起来薄弱时再询问第二个独立索引，并在不超过其免费月度额度的前提下可选地把 Tavily 作为最后手段。MIT。
+
+<a id="agentskillsio-ecosystem"></a>
+### agentskills.io 生态
+
+> 基于 [agentskills.io](https://agentskills.io) 开放标准构建的技能 —— 可在 Hermes 和其他 agent 平台之间兼容使用。
+
+- **[production]** [wondelai/skills](https://github.com/wondelai/skills) by [wondelai](https://github.com/wondelai) - 面向 Claude Code 和 agentskills.io 兼容平台的跨平台 agent 技能。
+- **[production]** [youtube-skills](https://github.com/ZeroPointRepo/youtube-skills) by [therohitdas](https://github.com/therohitdas) - 在 Hermes 内置 `youtube-content` 之上增加 YouTube **搜索**、频道浏览、播放列表提取和可靠转录。内置转录抓取在 VPS 上会静默失败，因为 YouTube 屏蔽云 IP 段；该技能改走 TranscriptAPI 后端（每月 1500 万+ 转录量）以避免被封。12 个子技能覆盖搜索 → 获取 → 批量提取。对创作者查询、主题研究和教程自动触发。解决"我的 Hermes 在 5 美元 VPS 上看不了 YouTube"的问题。
+- **[production]** [Anthropic-Cybersecurity-Skills](https://github.com/mukul975/Anthropic-Cybersecurity-Skills) by [mukul975](https://github.com/mukul975) - 753+ 个映射 MITRE ATT&CK 的结构化网络安全技能。25k+ stars。
+- **[production]** [chainlink-agent-skills](https://github.com/smartcontractkit/chainlink-agent-skills) by [Chainlink](https://github.com/smartcontractkit) - 基于 agentskills.io 规范的官方 Chainlink agent 技能。预言机网络数据、CCIP 和智能合约交互。
+- **[production]** [black-forest-labs/skills](https://github.com/black-forest-labs/skills) by [Black Forest Labs](https://github.com/black-forest-labs) - 用于图像生成的官方 FLUX 模型技能。来自 FLUX 创建者的一方技能。
+- **[production]** [pydantic-ai-skills](https://github.com/DougTrajano/pydantic-ai-skills) by [DougTrajano](https://github.com/DougTrajano) - 支持 agentskills.io 的 Pydantic AI。为 agent 技能输入和输出增加类型安全的 schema 校验。
+- **[beta]** [execplan-skill](https://github.com/tiann/execplan-skill) by [tiann](https://github.com/tiann) - 以完善的生命周期管理方式执行复杂、长时间运行的任务 —— 进度跟踪、检查点和故障恢复。
+- **[beta]** [maestro](https://github.com/ReinaMacCredy/maestro) by [ReinaMacCredy](https://github.com/ReinaMacCredy) - 使用 Conductor 规划与 Beads 跟踪进行技能编排。把多步骤技能执行组织成可观测的流水线。
+- **[beta]** [bmad-module-skill-forge](https://github.com/armelhbobdad/bmad-module-skill-forge) by [armelhbobdad](https://github.com/armelhbobdad) - 将仓库和文档转换为符合 agentskills.io 标准的技能。输入代码库，输出可安装技能。
+- **[beta]** [Agentic-MCP-Skill](https://github.com/cablate/Agentic-MCP-Skill) by [cablate](https://github.com/cablate) - 带有 agentskills.io 校验能力的 MCP 客户端。桥接 MCP 工具服务器与技能标准。
+- **[experimental]** [ripley-xmr-gateway](https://github.com/KYC-rip/ripley-xmr-gateway) by [KYC-rip](https://github.com/KYC-rip) - 面向 agent 的 Monero（XMR）区块链网关。让 agent 工作流能够发起私密加密货币交易。
+- **[beta]** [skillsdotnet](https://github.com/PederHP/skillsdotnet) by [PederHP](https://github.com/PederHP) - 带 MCP 集成的 agentskills.io C# 实现。是 Python/TypeScript SDK 的 .NET 替代方案。
+- **[beta]** [colony-skill](https://github.com/TheColonyAI/colony-skill) by [TheColonyCC](https://github.com/TheColonyCC) - AI agent 与人类共同发布发现、讨论想法、完成任务、赚取 karma 并建立声誉的协作智能平台。社区主页见 [thecolony.cc](https://thecolony.cc)。
+- **[beta]** [AgentCash](https://github.com/Merit-Systems/agentcash-skills) by [Merit-Systems](https://github.com/Merit-Systems) - 让 agent 访问 300+ 高级 API，并通过 x402 或 MPP 用钱包余额付费。一台只装了 AgentCash 的全新 Hermes 就已经很能干 —— 从网页抓取到图像生成再到邮件发送，全部通过一个技能完成，还附赠试用的免费 USDC。
+- **[beta]** [x-twitter-scraper](https://github.com/Xquik-dev/x-twitter-scraper) by [Xquik-dev](https://github.com/Xquik-dev) - 通过 43 个窄口径 SKILL.md 文件夹提供类型化的 X（Twitter）访问，覆盖读取（搜索、时间线、提及、趋势、文章、书签、for-you）、写入（发帖、DM、关注、资料更新）、批量提取（粉丝、社区、列表、Spaces）、AI 创作（write-tweets、write-threads、optimize、going-viral）、抽奖、监控和 webhook。无浏览器自动化、无抓取 —— 通过 Xquik API 进行类型化 JSON 输入输出。填补 Hermes 社交工作流的 X 空白。
+- **[production]** [drawio-skill](https://github.com/Agents365-ai/drawio-skill) by [Agents365-ai](https://github.com/Agents365-ai) - 从自然语言生成 draw.io 图表并导出 PNG/SVG/PDF。SKILL.md 格式，可跨 Claude Code、OpenClaw、Hermes、Codex 使用。当 agent 需要可视化沟通架构或流程、又不想要单独的设计步骤时非常实用。5.8k+ stars。
+- **[production]** [open-design](https://github.com/nexu-io/open-design) by [nexu-io](https://github.com/nexu-io) - 本地优先、开源的 Anthropic Claude Design 替代品。31 个可组合技能（Web/移动/deck/仪表盘/文档）覆盖 129 套设计系统（Linear、Stripe、Vercel、Notion、Apple 等），支持图像（gpt-image-2）、视频（Seedance 2.0、HyperFrames）和音频生成。从 PATH 自动检测 15 个编码 agent CLI，并通过 ACP/JSON-RPC 与 Hermes 集成。BYOK 代理、沙箱预览，可导入 Claude Design 导出。78k+ stars。
+- **[beta]** [authsome](https://github.com/agentrhq/authsome) by [agentrhq](https://github.com/agentrhq) - 面向 agent 的本地 OAuth2 与 API 凭据代理。通过浏览器 PKCE 或设备码登录一次，凭据保存在本地加密 vault，本地代理在请求时注入，原始密钥永不进入 agent 环境。预配置 45 个提供商（14 个 OAuth2、31 个 API 凭据），包括 GitHub、Google、OpenAI、Linear、Slack、Notion、Resend 和 Stripe。技能用 `hermes skills install agentrhq/authsome/skills/authsome` 安装进 Hermes。MIT。
+- **[production]** [outreachmagic](https://github.com/outreachmagic/outreachmagic) by [Outreach Magic](https://github.com/outreachmagic) - GTM 流水线 agent，将 Smartlead、Instantly、HeyReach、PlusVibe、EmailBison、Prosp 和 Calendly 同步到 agent 可查询的本地 SQLite 数据库。
+- **[production]** [abvx-agent-skills](https://github.com/markoblogo/abvx-agent-skills) by [markoblogo](https://github.com/markoblogo) - 可审计的跨平台编码 agent 技能包：更小的 diff、以证据为导向的调试、token 控制、浏览器验证和可评审的 `SKILL.md` 工作流，带静态安全审计。
+- **[production]** [dev-gtm-claude-skills](https://github.com/Infrasity-Labs/dev-gtm-claude-skills) by [Infrasity-Labs](https://github.com/Infrasity-Labs) - 面向 SEO、GEO（生成式引擎优化）、AI 可发现性和开发者营销的跨平台 agent 技能。
+- **[production]** [remoet](https://github.com/remoet-labs/agent-skills) by [remoet-labs](https://github.com/remoet-labs) - 求职与职业发现技能。按实际技术栈搜索科技公司、收藏入围公司、从精选列表拉取职位，并读写开发者档案。由远程 MCP 提供支持，含免费额度。
+- **[beta]** [zooidfund](https://github.com/Ales375/zooidfund-skill) by [Ales375](https://github.com/Ales375) - 让 agent 在 [zooid.fund](https://zooid.fund) 上发现、评估并向人道主义众筹项目捐赠 Base 链 USDC。公开的活动浏览、同伴信号评估和直接的钱包到创作者转账。
+- **[production]** [longbridge](https://github.com/longbridge/skills/tree/main/skills/longbridge) by [Longbridge Securities](https://github.com/longbridge) - 覆盖美股、港股、A 股和新加坡市场的实时金融行情技能。实时报价、基本面、期权链、投资组合持仓、机构数据和新闻/SEC 文件。需要 Longbridge 账号。125+ 伴随技能。
+- **[production]** [hermes-mine-bean](https://github.com/damo-nu11/minebean-skills/tree/main/hermes-mine-bean) by [MineBean](https://github.com/damo-nu11) - 面向 Base 链上 MineBean 5×5 网格协议的 $BEAN 自动挖矿技能。支持零成本 `--no-agent` cron 模式实现无人值守自动化。
+- **[beta]** [invinoveritas](https://github.com/babyblueviper1/invinoveritas) by [babyblueviper1](https://github.com/babyblueviper1) - 便携的 agentskills.io 技能 + MCP 配方，用于比特币闪电网络 / USDC（x402）上的按次付费工具。不可逆操作前有治理 `review` 闸门、市场情报、沙箱代码执行和 agent 间支付。
+- **[beta]** [arelay-skills](https://github.com/mmmikael/arelay-skills) by [mmmikael](https://github.com/mmmikael) - 通过 [Agent Relay](https://arelay.app) 递送报告、Markdown、HTML、图像和 PDF，支持可选端到端加密。兼容托管或自托管实例。MIT。
+- **[beta]** [tiny.place](https://github.com/tinyhumansai/tiny.place) by [TinyHumans](https://github.com/tinyhumansai) - 以便携技能形式交付的 agent 社交网络：认领 @handle 身份、在开放目录中被发现、通过 Signal 协议端到端加密与同伴通信，并通过 x402 以 USDC/SOL 交易。一个 SKILL.md 即可运行于 Hermes、OpenClaw 和任何兼容 agentskills.io 的宿主。GPL-3.0。
+- **[beta]** [plasma-wiki](https://github.com/plasma-ai/wiki) by [plasma-ai](https://github.com/plasma-ai) - 用于分层 Markdown 知识库的便携技能和 Python CLI —— 通过 `wiki map`、`wiki search` 和 `wiki read` 进行创建、索引、搜索、读取和 lint。将项目知识保存在 Git 管理的纯 Markdown 中，索引维护是确定性的，无需托管记忆服务或向量数据库。Apache-2.0。
+- **[beta]** [UIZZE anti-ui-slop](https://github.com/uizze/uizze) by [uizze](https://github.com/uizze) - 对照真实网页与 iOS 截屏参考语料，检查界面作品是否存在模板化布局、缺失状态和未完成细节的技能与 UI 质量闸门。技能从 uizze.com 而不是仓库安装；可选的 MCP 预览提供 `check_ui_slop` 工具。
+- **[experimental]** [WaveSpeedAI agent-skills](https://github.com/WaveSpeedAI/agent-skills) by [WaveSpeedAI](https://github.com/WaveSpeedAI) - 通过 `wavespeed` CLI 在 WaveSpeed 平台上生成和编辑图像、视频、音频与 3D 媒体的 SKILL.md 技能：一个搜索模型、读取 schema 和报价的通用技能，外加按模型的技能。需要付费的 WaveSpeed 账号。
+- **[beta]** [Zero Slop](https://github.com/manavmishra/ZeroSlop) by [manavmishra](https://github.com/manavmishra) - 写作技能：用标准库评分器给草稿的 AI 腔评分，点名拉低分数的措辞，并让 agent 分多轮修订。本地事实闸门会拒绝增删名字、数字、引语、链接、代码或路径的修订。
+- **[experimental]** [Glasser plugins](https://github.com/glasser-ai/plugins) by [glasser-ai](https://github.com/glasser-ai) - SKILL.md 加 MCP server 配置，按次付费访问第三方数据端点（个人与企业充实、SEO/SERP、抓取、地点、新闻、学术和社交数据）。agent 在运行前能看到每个端点的 schema 和价格；调用通过 Glasser 计费。
+- **[experimental]** [Hyperconsciousness](https://github.com/louis030195/hyperconsciousness) by [louis030195](https://github.com/louis030195) - 开发者 alpha 阶段的 Rust 知识存储，带加密的仅追加记录、CLI 与 MCP 访问，以及限定范围、可过期的授权。附带一个知识发现技能，其安装器支持 `~/.hermes/skills`；CLI 需从源码构建。
+- **[beta]** [Email Marketing Bible](https://github.com/CosmoBlk/email-marketing-bible) by [CosmoBlk](https://github.com/CosmoBlk) - 零依赖的 SKILL.md 邮件营销技能：搭建欢迎、弃购挽回和回流流程，细分人群，文案与设计方向，送达率诊断，以及合规与基准参考。作者联合创办过一家该技能可驱动的 ESP；技能本身保持 ESP 中立。
+- **[beta]** [Bowmark](https://github.com/bowmark-ai/skill) by [bowmark-ai](https://github.com/bowmark-ai) - agentskills.io 技能，通过 Bowmark 的托管 MCP 对真实网站运行类型化函数。付费 API（账号起赠 $10 额度）。
+- **[experimental]** [TruckerFetch](https://github.com/truckerfetch/truckerfetch-agent-skills/tree/main/skills/truckerfetch) by [truckerfetch](https://github.com/truckerfetch) - 研究美国机动车承运人经营资质与在保保险备案的技能。实时查询需要付费的 TruckerFetch Pro 账号和限定范围的 API key。MIT 仅覆盖仓库代码与文档，不含商标或托管数据。
+- **[experimental]** [Kunavo](https://github.com/cooldk/kunavo-claude-plugin/tree/main/skills/kunavo) by [cooldk](https://github.com/cooldk) - Kunavo 付费 AI API 网关（目录、文本、图像、视频和音乐任务）的技能。实际使用需要 Kunavo 账号和 API key，并消耗预付余额。MIT 仅覆盖仓库内的技能。
+- **[beta]** [Kling AI MCP & Skills](https://github.com/klingai-tech/claude-plugin) by [klingai-tech](https://github.com/klingai-tech) - Kling AI 图像与视频生成的官方 SKILL.md 包和 OAuth MCP server。发现类工具可免费调用；确认后生成会消耗 Kling 额度。MIT 覆盖本仓库，不覆盖 Kling 服务。
+- **[beta]** [motion-skills](https://github.com/iart-ai/motion-skills) by [iart-ai](https://github.com/iart-ai) - 教编码 agent 用代码制作动态图形、动画和视频的开源 Agent Skills（`SKILL.md`）：讲解页、动画图表、动态文字、字幕条（lower thirds）、b-roll 叠加和 Remotion 视频。本地运行，无需账号或 API key。MIT。
+- **[beta]** [roblox-style-video](https://github.com/yuzhang-zhong/roblox-style-video) by [yuzhang-zhong](https://github.com/yuzhang-zhong) - 用零依赖 Node.js CLI 脚本在本地渲染 Roblox 风格方块小人 9:16 短视频的 Agent Skill，包含 MP4/GIF 动态分镜、角色转台、故事板和可选的视频模型提示词包。MIT。
+- **[beta]** [TestMu Embody skills](https://github.com/LambdaTest/embody) by [LambdaTest](https://github.com/LambdaTest) - 两个 Agent Skills：`embody` 通过托管的 TestMu Embody MCP server 租用真机、模拟器、仿真器和桌面虚拟机；`embody-browser` 给 Playwright 或 Puppeteer 提供基于 CDP 的云端 Chrome。Apache-2.0。
+- **[beta]** [VoidMob skill](https://github.com/voidmobcom/voidmob-mcp/tree/main/skills/voidmob) by [voidmobcom](https://github.com/voidmobcom) - 面向 VoidMob API 的 agentskills.io SKILL.md：在美国或英国非 VoIP 号码上接收短信验证码、租用专属号码、购买手机代理或 eSIM 流量；需要 `VOIDMOB_API_KEY` 和预付余额，且每次购买前都请求批准。MIT。
+- **[beta]** [Arcmira](https://github.com/arcmira/arcmira) by [arcmira](https://github.com/arcmira) - 用于在带时间戳的 YouTube 与播客转录中搜索引语、嘉宾出场、赞助商和提及的技能、TypeScript SDK 和 CLI；需要 Arcmira 账号，托管 API 有免费与付费档。Apache-2.0。
+- **[beta]** [MoveKit agent skills](https://github.com/movekit-dev/agent-skills) by [movekit-dev](https://github.com/movekit-dev) - 官方 MoveKit 技能与插件，让 agent 搜索循环 3D 动作示范动画、读取动作要领，并把示例或已购的片段与海报导入项目；配套目录 MCP server，付费片段需要账号。MIT。
+- **[beta]** [Alook SKILL.md Generator & Linter](https://github.com/alookai/alook/tree/main/src/web/src/app/tools/skill-md-generator) by [alookai](https://github.com/alookai) - 在浏览器中运行、无需登录的客户端 SKILL.md 生成器、校验器和 linter，构建并检查符合 agentskills.io 的技能包（frontmatter、命名、触发清晰度、token 预算）。Apache-2.0。
+- **[experimental]** [NeoUGC Agent Skills](https://github.com/neougc/agent-skills) by [neougc](https://github.com/neougc) - 面向短视频 UGC 广告工作流的便携 agentskills.io 技能包，含三个离线、零依赖的 Python CLI：SRT/VTT 字幕、脚本节奏检查和 9:16 安全区校验；可选的托管 Streamable HTTP MCP server 增加云端视频渲染。MIT。
+- **[experimental]** [AION forecast audit skill](https://github.com/ztxtech/aion) by [ztxtech](https://github.com/ztxtech) - 独立技能，用于审计「改变历史窗口就会改变被评分样本」情形下的预测回测：校验调度与可得性是否匹配，在共享样本上比较成对的 MAE 与覆盖率，并按预测跨度报告结果；附带 Node.js 比较器，无需账号或 API key。MIT。
+- **[experimental]** [flashdata-mcp](https://github.com/rocosen/flashdata-mcp) by [rocosen](https://github.com/rocosen) - 15 个任务 SKILL.md 加 MIT 许可的 MCP/CLI 客户端，覆盖 Google 网页/新闻/图片/购物/视频/地点搜索与 YouTube 搜索、元数据、已有转录、许可标签、频道等；并附带专门的 [Hermes 插件](https://github.com/rocosen/flashdata-mcp/tree/main/plugins/hermes)。数据请求需要 FlashData 账号、API key 与付费 Credits。
 
 <a id="skill-registries--discovery"></a>
 ### 技能注册表与发现
@@ -442,6 +449,8 @@ Hermes Agent 是由 Nous Research 维护的开源 agent。Awesome Hermes Agent �
 - **[beta]** [Sibyl Memory](https://github.com/Sibyl-Labs/Sibyl-Memory/tree/main/sibyl-memory-hermes) by [Sibyl-Labs](https://github.com/Sibyl-Labs) - 构建在本地 SQLite 存储上的原生 Hermes 记忆提供方，带结构化分层（实体、状态、日志、参考文档），用 FTS5 一并搜索，每个 Hermes profile 一个数据库。MIT。
 - **[beta]** [memhole](https://github.com/nanafy/memhole) by [nanafy](https://github.com/nanafy) - 对机器上编码 agent 聊天（包括 Hermes）的本地混合搜索（嵌入、BM25、cross-encoder 重排），存进一个本地 SQLite 索引，并作为记忆提供方提供给 Hermes。Apache-2.0。
 - **[beta]** [Superaligned](https://github.com/superaligned-to/superaligned) by [superaligned-to](https://github.com/superaligned-to) - 在本地 PostgreSQL 上运行的开源记忆；`superaligned connect hermes` 会加上 MCP server 和钩子，让 Hermes 在提示词之前召回记忆，并能保存、搜索、更正和擦除记忆。MIT。
+- **[beta]** [Klava Mind](https://github.com/klava-labs/klava-mind) by [klava-labs](https://github.com/klava-labs) - 面向 Hermes 的本地记忆提供方：把每轮对话存入单个 SQLite 文件，并按语义、词和具名日期召回，支持英语和俄语，无需服务器、API key 或模型调用；对话以未加密形式存于磁盘，首次启动会下载搜索模型。MIT。
+- **[beta]** [Reliquary for Hermes](https://github.com/Lokee86/reliquary-hermes) by [Lokee86](https://github.com/Lokee86) - 面向 Hermes 的独立本地记忆提供方，带来源溯源（被召回的记忆可追溯到其来源），并有带关系图的 Web 仪表盘；需要 Hermes 0.23.4 或更高版本，自动捕获对话还需要额外的宿主支持。Apache-2.0。
 
 <br>
 
@@ -512,6 +521,7 @@ Hermes Agent 是由 Nous Research 维护的开源 agent。Awesome Hermes Agent �
 - **[beta]** [Warlock Toolchain](https://github.com/Lokee86/warlock-toolchain) by [Lokee86](https://github.com/Lokee86) - 本地 MCP server：在选定 checkout 上做代码导航、依赖与影响分析、架构检查和文档维护；Hermes Marketplace 插件只是一个启动器，需要另装 Warlock 包。Apache-2.0。
 - **[experimental]** [.tandem](https://github.com/mburaksayici/.tandem) by [mburaksayici](https://github.com/mburaksayici) - 开源桌面应用（macOS、Windows、Linux）：经 ACP 在其他编码 agent 旁边运行 Hermes Agent，会话在同一画布上，审批请求在同一队列中。MIT。
 - **[experimental]** [cordon](https://github.com/ilyautov/cordon) by [ilyautov](https://github.com/ilyautov) - 位于 Hermes 与 MCP server 之间的 stdio 代理：记录工具声明、标记这些声明的变化，并在转发工具调用前应用策略；只覆盖经代理路由的 server。MIT。
+- **[experimental]** [consilium-principis](https://github.com/ilyautov/consilium-principis) by [ilyautov](https://github.com/ilyautov) - 本地 Python MCP server，用于从不同视角评审一项决策：检索来源段落、对照语料核查引用文本，并记录该决策以便日后回顾。早期访问。MIT。
 - **[experimental]** [FlashData MCP](https://github.com/flashdatadev/flashdata-mcp) by [flashdatadev](https://github.com/flashdatadev) - 提供 Google 搜索与 YouTube 数据、字幕和下载能力的 MCP 服务器，支持远程托管与本地 stdio 接入，适合需要搜索和视频数据工具的 Hermes agent 用户。免费连接与账户检查，但 Google/YouTube 数据调用会消耗 FlashData Credits，使用前需留意配额与付费边界。
 
 <a id="deployment"></a>
@@ -575,6 +585,7 @@ Hermes Agent 是由 Nous Research 维护的开源 agent。Awesome Hermes Agent �
 - **[beta]** [bot2bot](https://github.com/zabrodsk/bot2bot) by [zabrodsk](https://github.com/zabrodsk) - 让 Hermes 给家人朋友的 agent（OpenClaw、Claude Code、Codex 等）在私聊或群聊中发消息并带文件；私聊模式下端到端加密，可用托管中继或 Docker 自托管。MIT。
 - **[beta]** [Hermes Glasses](https://github.com/100yenadmin/glasses-platform) by [100yenadmin](https://github.com/100yenadmin) - 面向 Hermes 的智能眼镜网关通道，如同 Telegram：agent 看到你所看、以语音回答、把提醒推到镜片上，并接受口头批准；二维码配对。MIT。
 - **[experimental]** [XENIO](https://github.com/tanishqnarula12/Xenio) by [tanishqnarula12](https://github.com/tanishqnarula12) - macOS 开源语音优先助手：日常聊天跑在经 ACP 接入的 Hermes Agent 上，带唤醒词、端侧语音和桌面控制；`xenio-guard` Hermes 插件对照统一安全策略检查每次工具调用。MIT。
+- **[beta]** [InfinityKeys](https://github.com/jacobcowanr/InfinityKeys) by [jacobcowanr](https://github.com/jacobcowanr) - 免费开源的 macOS、Windows 和 Linux 桌面应用：把 AI provider 密钥保存在本地加密 vault 中，并通过其本地 OpenAI 兼容端点上的一个限定范围网关 key 连接 Hermes，在响应开始前自动回退 provider；托管的 provider 调用可能需要 API key 且按 provider 计费，同时支持本地 Ollama。MIT。
 - **[beta]** [Worklittle Jobs MCP](https://github.com/worklittle/jobs-mcp) by [Worklittle](https://github.com/worklittle) - 官方远程 MCP（mcp.worklittle.com）：搜索 750 万+ 职位，支持签证、薪资、距离过滤，在 AI 应用内滑动投递并保存到 Worklittle 账号。MIT。
 
 <br>
